@@ -1,6 +1,7 @@
 /* Shared styles for the SMS program, SMS terms and privacy policy pages */
 :root {
-  --bg: #f5f8fc;
+  color-scheme: light;
+  --bg: #ffffff;
   --surface: #ffffff;
   --surface-2: #eef3fb;
   --text: #0e1a33;
@@ -9,19 +10,6 @@
   --primary-soft: #dfe7fb;
   --lime: #7ad31f;
   --border: #d9e1ee;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0a1020;
-    --surface: #121a2e;
-    --surface-2: #17213a;
-    --text: #e9eefa;
-    --muted: #a1adc6;
-    --primary: #6d8dff;
-    --primary-soft: #1d2a52;
-    --lime: #8fe33a;
-    --border: #26314d;
-  }
 }
 
 * { box-sizing: border-box; }

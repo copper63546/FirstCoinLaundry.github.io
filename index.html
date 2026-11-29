@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
+  <meta name="theme-color" content="#ffffff">
   <title>First Coin Laundry · Stone Mountain, GA</title>
   <meta name="description" content="First Coin Laundry — self-service laundromat at 4877 Memorial Dr, Stone Mountain, GA 30083. Over 7,000 sq ft with washers from 20 to 90 lb. Open 24/7. Call (404) 330-8260.">
   <meta property="og:title" content="First Coin Laundry · Stone Mountain, GA">
@@ -12,7 +14,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='4' width='52' height='56' rx='10' fill='%231f4fd1'/%3E%3Ccircle cx='32' cy='36' r='16' fill='%23fff'/%3E%3Ccircle cx='32' cy='36' r='10' fill='%237ad31f'/%3E%3Ccircle cx='16' cy='13' r='3' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Structured data so Google can show address, phone and hours -->
   <script type="application/ld+json">
@@ -41,1062 +43,420 @@
   </script>
 
   <style>
+    /* Always the light look, even when a phone is in dark mode */
     :root {
-      /* Store colors: royal-blue trim and lime-green walls */
-      --bg: #f5f8fc;
+      color-scheme: light;
+      --bg: #ffffff;
       --surface: #ffffff;
-      --surface-2: #eef3fb;
-      --text: #0e1a33;
-      --muted: #4d5b75;
-      --primary: #1f4fd1;
+      --soft: #F9FAFB;
+      --text: #111827;
+      --muted: #4B5563;
+      --border: #E5E7EB;
+      --primary: #0F766E;
       --primary-ink: #ffffff;
-      --primary-soft: #dfe7fb;
-      --aqua: #7ad31f;
-      --lime-ink: #2f6b00;
-      --sun: #ffc94d;
-      --border: #d9e1ee;
-      --shadow: 0 10px 30px rgba(20, 45, 120, 0.10);
-      --radius: 20px;
+      --primary-soft: #F0FDFA;
+      --primary-dark: #115E59;
+      --radius: 24px;
+      --head: "Space Grotesk", Inter, system-ui, sans-serif;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0a1020;
-        --surface: #121a2e;
-        --surface-2: #17213a;
-        --text: #e9eefa;
-        --muted: #a1adc6;
-        --primary: #6d8dff;
-        --primary-ink: #08102a;
-        --primary-soft: #1d2a52;
-        --aqua: #8fe33a;
-        --lime-ink: #a6ee5c;
-        --sun: #ffcf66;
-        --border: #26314d;
-        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-      }
-    }
-
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: "Rubik", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    h1, h2, h3 { font-family: "Rubik", system-ui, sans-serif; font-weight: 700; line-height: 1.15; margin: 0; }
-    a { color: var(--primary); }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
     img { max-width: 100%; display: block; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    a { color: var(--primary); }
+    h1, h2, h3 { font-family: var(--head); margin: 0; line-height: 1.08; letter-spacing: -0.025em; }
+    p { margin: 0; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .section { padding: 80px 0; }
+    .muted { color: var(--muted); }
+    .accent { color: var(--primary); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; font: inherit; font-weight: 600; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+    .btn-primary { background: var(--primary); color: var(--primary-ink); }
+    .btn-dark { background: var(--text); color: #fff; }
+    .btn-line { background: #fff; color: var(--text); border-color: #D1D5DB; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
 
-    /* ---------- Nav ---------- */
-    .nav {
-      position: sticky; top: 0; z-index: 10;
-      background: color-mix(in srgb, var(--bg) 85%, transparent);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+    /* Header */
+    header.nav { position: relative; background: #fff; }
+    header.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; padding-bottom: 16px; flex-wrap: wrap; }
+    .brand { font-family: var(--head); font-weight: 700; font-size: 1.35rem; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+    .nav-links { display: flex; align-items: center; gap: 4px; background: #F3F4F6; padding: 6px; border-radius: 999px; }
+    .nav-links a { color: #374151; text-decoration: none; padding: 9px 15px; border-radius: 999px; font-weight: 500; font-size: .95rem; }
+    .nav-links a:hover { background: #fff; }
+    .nav-links a.call { background: var(--text); color: #fff; font-weight: 600; }
+    @media (max-width: 720px) { .nav-links a.hide-sm { display: none; } }
+
+    /* Hero */
+    .hero { text-align: center; padding: 36px 0 28px; }
+    .hero .inner { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 24px 0 40px; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; font-size: .88rem; font-weight: 600; color: var(--primary-dark); background: var(--primary-soft); padding: 7px 14px; border-radius: 999px; }
+    .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #16A34A; }
+    .pill .dot.closed { background: #DC2626; }
+    .hero h1 { font-size: clamp(2.4rem, 6.2vw, 4.4rem); max-width: 900px; font-weight: 700; letter-spacing: -0.035em; }
+    .order { width: 100%; max-width: 640px; margin-top: 8px; background: #fff; border: 2px solid var(--primary); border-radius: 999px; padding: 8px; display: flex; align-items: center; gap: 8px; box-shadow: 0 18px 44px rgba(15, 118, 110, .18); }
+    .order label { padding-left: 16px; font-weight: 700; white-space: nowrap; }
+    .order .pre { color: #6B7280; font-weight: 600; }
+    .order input { flex: 1 1 80px; min-width: 0; font: inherit; font-size: 1.2rem; font-weight: 600; padding: 12px 4px; border: 0; background: transparent; color: var(--text); outline: none; }
+    .order button { font: inherit; font-weight: 700; font-size: 1rem; background: var(--primary); color: var(--primary-ink); border: 0; padding: 0 28px; min-height: 52px; border-radius: 999px; cursor: pointer; }
+    @media (max-width: 560px) {
+      .order { flex-wrap: wrap; border-radius: 22px; padding: 14px; }
+      .order label { width: 100%; padding: 0 0 2px; text-align: left; font-size: 1.1rem; }
+      .order .field { flex: 1 1 100%; display: flex; align-items: center; border: 1px solid #D1D5DB; border-radius: 14px; padding-left: 14px; background: var(--soft); }
+      .order button { width: 100%; border-radius: 14px; min-height: 54px; }
     }
-    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-family: "Rubik", system-ui, sans-serif; font-weight: 600; font-size: 1.2rem; }
-    .brand svg { width: 44px; height: 44px; flex: none; }
-    .nav-links { display: flex; gap: 22px; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; white-space: nowrap; }
-    .nav-links a:hover { color: var(--primary); }
-    @media (max-width: 1100px) { .nav-links { display: none; } }
+    .order .field { display: flex; align-items: center; flex: 1 1 160px; min-width: 0; gap: 4px; }
+    .hero-photo { width: 100%; height: clamp(220px, 38vw, 440px); object-fit: cover; border-radius: 28px; }
 
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 20px; border-radius: 999px;
-      font-weight: 700; text-decoration: none; font-size: 0.98rem;
-      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
-      border: 2px solid transparent; white-space: nowrap;
-    }
-    .btn svg { width: 18px; height: 18px; flex: none; }
-    .btn-primary { background: var(--primary); color: var(--primary-ink); box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 35%, transparent); }
-    .btn-primary:hover { transform: translateY(-2px); }
-    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
-    .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
-    .btn-sm { padding: 8px 14px; font-size: 0.9rem; }
+    /* Quick facts */
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .fact { padding: 20px 22px; border-radius: 18px; background: var(--primary-soft); }
+    .fact b { display: block; font-size: 1.15rem; }
+    .fact span { color: var(--primary-dark); font-size: .95rem; }
+    @media (max-width: 560px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .fact { padding: 14px; } }
 
-    /* ---------- Hero ---------- */
-    .hero { position: relative; overflow: hidden; padding: 72px 0 88px; }
-    .hero::before {
-      content: ""; position: absolute; inset: 0;
-      background:
-        radial-gradient(600px 400px at 85% 20%, color-mix(in srgb, var(--aqua) 35%, transparent), transparent 70%),
-        radial-gradient(500px 360px at 5% 90%, var(--primary-soft), transparent 70%);
-      pointer-events: none;
-    }
-    .hero .wrap { position: relative; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
-    @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } }
-    .status {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 6px 14px 6px 10px; border-radius: 999px;
-      font-weight: 700; font-size: 0.9rem; box-shadow: var(--shadow);
-    }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: #22b573; box-shadow: 0 0 0 4px rgba(34,181,115,.18); }
-    .dot.closed { background: #e5484d; box-shadow: 0 0 0 4px rgba(229,72,77,.18); }
-    .hero h1 { font-size: clamp(2.5rem, 6vw, 4.2rem); font-weight: 800; margin: 18px 0 14px; letter-spacing: -0.02em; }
-    .hero h1 span { color: var(--primary); }
-    .hero p.lead { font-size: 1.15rem; color: var(--muted); max-width: 520px; margin: 0 0 28px; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-    .hero-addr { margin-top: 22px; color: var(--muted); font-weight: 500; display: flex; align-items: center; gap: 8px; }
-    .hero-addr svg { width: 18px; height: 18px; color: var(--primary); flex: none; }
+    /* Services */
+    .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .service { overflow: hidden; display: flex; flex-direction: column; border-radius: 28px; }
+    .service img { width: 100%; height: 230px; object-fit: cover; }
+    .service .body { padding: 30px; display: flex; flex-direction: column; gap: 14px; }
+    .service h2 { font-size: 2rem; }
+    .rows { border-top: 1px solid var(--border); }
+    .rows div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    @media (max-width: 400px) { .services { grid-template-columns: 1fr; } .service .body { padding: 22px; } }
 
-    .bubble { position: absolute; border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), color-mix(in srgb, var(--aqua) 40%, transparent) 60%); opacity: .55; animation: float 9s ease-in-out infinite; }
-    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) { .bubble { animation: none; } html { scroll-behavior: auto; } }
-    .hero-mascot { position: relative; justify-self: center; width: min(340px, 100%); }
-    /* mascot:start */
-    /* ---------- Earth-chan's moves (one class on .hero-mascot per act; see ACTS in the script) ---------- */
-    .hero-mascot svg { width: 100%; height: auto; display: block; overflow: visible; transform-origin: 50% 95%; animation: jig 2.6s ease-in-out infinite; cursor: pointer; }
-    .hero-mascot svg * { transform-box: fill-box; transform-origin: center; }
-    @keyframes jig { 0%, 50%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-7px) rotate(-3deg); } 75% { transform: translateY(-7px) rotate(3deg); } }
-
-    /* what shows when nothing special is happening */
-    .m-fx, .m-alt-eyes > *, .m-blush-big, .m-mouth, .m-camera, .m-waving { opacity: 0; }
-    .m-smile, .m-basket, .m-eyes > * { opacity: 1; }
-    .m-mouth, .m-basket, .m-camera, .m-waving, .m-eyes > *, .m-alt-eyes > *, .m-blush-big, .m-fx { transition: opacity .25s, transform .35s; }
-    .m-eyes { animation: blink 5s infinite; }
-    @keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
-    @keyframes pop { from { transform: scale(0); } 70% { transform: scale(1.25); } to { transform: scale(1); } }
-    @keyframes sway { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
-
-    /* shared swaps */
-    .hero-mascot:is(.whistle, .jump, .love, .bloom, .sparkle, .spin) .m-smile { opacity: 0; }
-    .hero-mascot:is(.jump, .love, .bloom, .sparkle, .spin) .m-grin { opacity: 1; }
-    .hero-mascot:is(.jump, .love, .sparkle, .sleepy) .m-eyes > * { opacity: 0; }
-    .hero-mascot:is(.jump, .love, .sparkle) .m-happy { opacity: 1; }
-    .hero-mascot:is(.photo, .wave) .m-basket { opacity: 0; transform: translateY(14px); }
-
-    /* wave hello */
-    .hero-mascot.wave .m-waving { opacity: 1; }
-    .m-wave-arm { transform-origin: 0% 100% !important; }
-    .hero-mascot.wave .m-wave-arm { animation: wave .45s ease-in-out infinite alternate; }
-    @keyframes wave { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
-
-    /* whistle */
-    .hero-mascot.whistle .m-whistle { opacity: 1; animation: pucker .5s ease-in-out infinite alternate; }
-    @keyframes pucker { to { transform: scale(.75); } }
-    .hero-mascot.whistle .m-notes { opacity: 1; }
-    .m-notes > * { opacity: 0; }
-    .hero-mascot.whistle .n1 { animation: note 1.4s ease-out infinite; }
-    .hero-mascot.whistle .n2 { animation: note 1.4s ease-out .7s infinite; }
-    @keyframes note { 0% { opacity: 0; transform: translate(-10px, 10px) rotate(-10deg); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(14px, -26px) rotate(12deg); } }
-
-    /* big jumps */
-    .hero-mascot.jump svg { animation: hop .8s cubic-bezier(.3, 0, .4, 1) 5; }
-    @keyframes hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(0) scale(1.08, .9); } 45% { transform: translateY(-34px) scale(.95, 1.06); } 80% { transform: translateY(0) scale(1.06, .93); } }
-
-    /* love */
-    .hero-mascot.love .m-blush-big { opacity: .8; }
-    .hero-mascot.love .m-hearts { opacity: 1; }
-    .m-hearts > * { opacity: 0; }
-    .hero-mascot.love .h1 { animation: heart 1.6s ease-out infinite; }
-    .hero-mascot.love .h2 { animation: heart 1.6s ease-out .4s infinite; }
-    .hero-mascot.love .h3 { animation: heart 1.6s ease-out .8s infinite; }
-    @keyframes heart { 0% { opacity: 0; transform: translateY(8px) scale(.3); } 30% { opacity: 1; transform: translateY(0) scale(1.15); } 100% { opacity: 0; transform: translateY(-22px) scale(.9); } }
-
-    /* spin cycle */
-    .hero-mascot.spin svg { animation: spinY 1.4s cubic-bezier(.5, 0, .3, 1) 3; transform-origin: 50% 50%; }
-    @keyframes spinY { to { transform: rotateY(360deg); } }
-
-    /* bloom: stems draw themselves out of the globe, then flowers pop open one after another */
-    .hero-mascot.bloom .m-flower { opacity: 1; }
-    .m-flower .st { stroke-dasharray: 1; stroke-dashoffset: 1; }
-    .hero-mascot.bloom .m-flower .st { animation: grow .6s ease-out var(--d) both; }
-    @keyframes grow { to { stroke-dashoffset: 0; } }
-    .m-flower .fl { transform: scale(0); }
-    .hero-mascot.bloom .m-flower .fl { animation: pop .5s ease-out var(--d) both, sway 1.6s ease-in-out calc(var(--d) + .5s) infinite alternate; }
-
-    /* sparkle */
-    .hero-mascot.sparkle .m-sparkles { opacity: 1; }
-    .m-sparkles use { opacity: 0; }
-    .hero-mascot.sparkle .s1 { animation: twinkle 1s ease-out infinite; }
-    .hero-mascot.sparkle .s2 { animation: twinkle 1s ease-out .25s infinite; }
-    .hero-mascot.sparkle .s3 { animation: twinkle 1s ease-out .5s infinite; }
-    .hero-mascot.sparkle .s4 { animation: twinkle 1s ease-out .75s infinite; }
-    .hero-mascot.sparkle .s5 { animation: twinkle 1s ease-out .4s infinite; }
-    @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.2) rotate(0); } 50% { opacity: 1; transform: scale(1.5) rotate(45deg); } }
-
-    /* say cheese: a photo of the visitor */
-    .hero-mascot.photo .m-camera { opacity: 1; }
-    .hero-mascot.photo .m-eye-r { opacity: 0; }
-    .hero-mascot.photo .m-wink { opacity: 1; }
-    .hero-mascot.snap .m-bulb { fill: #ffffff; }
-    .flash { position: fixed; inset: 0; z-index: 50; pointer-events: none; background: #ffffff; opacity: 0; }
-    .flash.on { animation: flash .45s ease-out; }
-    @keyframes flash { 15% { opacity: .5; } 100% { opacity: 0; } }
-
-    /* nap */
-    .hero-mascot.sleepy svg { animation: snooze 3s ease-in-out infinite; }
-    @keyframes snooze { 0%, 100% { transform: rotate(-2deg) scale(1); } 50% { transform: rotate(2deg) scale(1.02, .98); } }
-    .hero-mascot.sleepy .m-closed { opacity: 1; }
-    .hero-mascot.sleepy .m-zzz { opacity: 1; }
-    .m-zzz > * { opacity: 0; }
-    .hero-mascot.sleepy .z1 { animation: zz 2.4s ease-out infinite; }
-    .hero-mascot.sleepy .z2 { animation: zz 2.4s ease-out .6s infinite; }
-    .hero-mascot.sleepy .z3 { animation: zz 2.4s ease-out 1.2s infinite; }
-    @keyframes zz { 0% { opacity: 0; transform: translate(-6px, 8px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(8px, -12px); } }
-
-    @media (prefers-reduced-motion: reduce) { .hero-mascot svg, .hero-mascot svg * { animation: none !important; } .hero-mascot.bloom .m-flower .fl { transform: none; } .hero-mascot.bloom .m-flower .st { stroke-dashoffset: 0; } }
-    /* mascot:end */
-    .speech {
-      position: absolute; top: -4%; left: -26%;
-      background: var(--surface); color: var(--text); border: 2px solid var(--text);
-      border-radius: 18px; padding: 8px 16px; font-weight: 700; white-space: nowrap;
-      box-shadow: var(--shadow);
-    }
-    .speech::after {
-      content: ""; position: absolute; right: 26px; bottom: -10px; width: 16px; height: 16px;
-      background: var(--surface); border-right: 2px solid var(--text); border-bottom: 2px solid var(--text);
-      transform: rotate(45deg);
-    }
-    @media (max-width: 860px) { .hero-mascot { width: 200px; order: -1; margin-top: 28px; } .speech { top: -22px; left: 50%; right: auto; transform: translateX(-10%); font-size: .85rem; padding: 6px 12px; } }
-
-
-    /* ---------- Sections ---------- */
-    section { padding: 72px 0; }
-    .eyebrow { color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; }
-    .section-head { max-width: 640px; margin-bottom: 36px; }
-    .section-head h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-top: 6px; }
-    .section-head p { color: var(--muted); margin: 10px 0 0; font-size: 1.05rem; }
-    .alt { background: var(--surface-2); }
-
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
-
-    /* ---------- Feature stats ---------- */
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: -48px; position: relative; z-index: 2; }
-    @media (max-width: 860px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-    .stat { padding: 22px; display: flex; gap: 14px; align-items: center; }
-    .stat .ico { width: 52px; height: 52px; border-radius: 16px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; flex: none; }
-    .stat .ico svg { width: 28px; height: 28px; }
-    .stat b { display: block; font-family: "Rubik", system-ui, sans-serif; font-size: 1.15rem; font-weight: 600; }
-    .stat span { color: var(--muted); font-size: .9rem; }
-    @media (max-width: 480px) { .stat { flex-direction: column; align-items: flex-start; padding: 18px; } }
-
-    /* ---------- How it works ---------- */
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
-    @media (max-width: 860px) { .steps { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
-    .step { padding: 26px 22px; position: relative; }
-    .step::before {
-      counter-increment: step; content: counter(step);
-      position: absolute; top: 18px; right: 20px;
-      font-family: "Rubik", system-ui, sans-serif; font-size: 2.6rem; font-weight: 700;
-      color: var(--primary-soft);
-    }
-    .step .ico { width: 56px; height: 56px; border-radius: 50%; background: var(--primary); color: var(--primary-ink); display: grid; place-items: center; margin-bottom: 16px; }
-    .step .ico svg { width: 28px; height: 28px; }
-    .step h3 { font-size: 1.25rem; margin-bottom: 6px; }
-    .step p { margin: 0; color: var(--muted); }
-
-    /* ---------- Machines ---------- */
-    .machines { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
-    @media (max-width: 1000px) { .machines { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 620px) { .machines { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .machine { padding: 18px 16px 20px; display: flex; flex-direction: column; gap: 10px; }
-    .machine .pic { height: 150px; display: grid; place-items: end center; background: radial-gradient(closest-side at 50% 100%, var(--primary-soft), transparent); border-radius: 14px; }
-    .machine .pic img { max-height: 140px; width: auto; filter: drop-shadow(0 8px 10px rgba(14, 26, 51, .18)); }
-    .size { font-size: 1.9rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
-    .size small { font-size: .95rem; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 2px; }
-    .machine h3 { font-size: 1.05rem; }
-    .model { color: var(--muted); font-size: .82rem; }
-    .meter { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
-    .meter span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--primary), var(--aqua)); }
-    .machine p { margin: 0; color: var(--muted); font-size: .9rem; }
-    .sub-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 40px 0 16px; }
-    .sub-head h3 { font-size: 1.4rem; }
-    .sub-head p { margin: 0; color: var(--muted); }
-    .dryers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    @media (max-width: 620px) { .dryers { grid-template-columns: minmax(0, 1fr); } }
-    .dryer { padding: 18px 20px; display: flex; align-items: center; gap: 20px; }
-    .dryer img { height: 150px; width: auto; flex: none; filter: drop-shadow(0 8px 10px rgba(14, 26, 51, .18)); }
-    .dryer > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-    .dryer p { margin: 0; color: var(--muted); font-size: .92rem; }
-    .credit { color: var(--muted); font-size: .8rem; margin-top: 18px; }
-
-    /* ---------- Load guide ---------- */
-    .load-guide { margin-top: 22px; padding: 26px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 28px; align-items: center; border-left: 6px solid #f0a020; }
-    @media (max-width: 860px) { .load-guide { grid-template-columns: minmax(0, 1fr); } }
-    .lg-warn { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text); background: color-mix(in srgb, #f0a020 22%, var(--surface)); border-radius: 999px; padding: 4px 12px 4px 8px; }
-    .lg-warn svg { width: 20px; height: 20px; }
-    .load-guide h3 { font-size: 1.45rem; margin: 12px 0 8px; }
-    .load-guide p { margin: 0; color: var(--muted); }
-    .lg-legend { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 6px; font-weight: 500; }
-    .lg-legend li { display: flex; align-items: center; gap: 10px; }
-    .lg-legend .sw { width: 22px; height: 0; border-top: 3px dashed; flex: none; }
-    .lg-legend .sw.best { border-color: #22a55b; }
-    .lg-legend .sw.max { border-color: #f0a020; }
-    .lg-drums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .lg-drum { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
-    .lg-drum svg { width: 100%; max-width: 150px; height: auto; }
-    .lg-drum figcaption b { display: block; font-size: 1.05rem; }
-    .lg-drum figcaption span { color: var(--muted); font-size: .9rem; }
-    .lg-drum.best b { color: #1c8a4c; }
-    .lg-drum.max b { color: #b8730a; }
-    .lg-drum.over b { color: #d93a3f; }
-    @media (prefers-color-scheme: dark) { .lg-drum.best b { color: #4fd18a; } .lg-drum.max b { color: #ffbf4d; } .lg-drum.over b { color: #ff7a7e; } }
-
-    /* ---------- Wash & fold ---------- */
-    .wf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
-    @media (max-width: 860px) { .wf { grid-template-columns: minmax(0, 1fr); } }
-    .wf-price { padding: 28px; display: flex; flex-direction: column; gap: 20px; border-top: 6px solid var(--aqua); }
-    .wf-main { display: flex; align-items: center; gap: 14px; }
-    .wf-big { font-size: clamp(3.4rem, 8vw, 4.6rem); font-weight: 800; line-height: 1; color: var(--primary); letter-spacing: -0.03em; }
-    .wf-unit { color: var(--muted); font-weight: 600; line-height: 1.3; }
-    .wf-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-    .wf-list li { display: flex; flex-direction: column; padding-left: 16px; border-left: 3px solid var(--primary-soft); }
-    .wf-list b { font-size: 1.15rem; }
-    .wf-list span { color: var(--muted); font-size: .95rem; }
-    .wf-example { background: var(--surface-2); border-radius: 14px; padding: 14px 16px; }
-    .wf-example small { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-    .wf-rows div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--border); font-variant-numeric: tabular-nums; }
-    .wf-rows div:last-child { border-bottom: 0; }
-    .wf-rows span { color: var(--muted); }
-    .wf-side { display: flex; flex-direction: column; gap: 14px; }
-    .wf-step { padding: 18px 20px; display: flex; gap: 16px; align-items: flex-start; }
-    .wf-step .ico { width: 48px; height: 48px; border-radius: 14px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; flex: none; }
-    .wf-step .ico svg { width: 24px; height: 24px; }
-    .wf-step h3 { font-size: 1.1rem; margin-bottom: 4px; }
-    .wf-step p { margin: 0; color: var(--muted); }
-    .wf-sms { border-left: 6px solid var(--aqua); }
-    .wf-step a { font-weight: 600; white-space: nowrap; }
-
-    /* ---------- Location ---------- */
-    .loc { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 22px; }
-    @media (max-width: 860px) { .loc { grid-template-columns: 1fr; } }
-    .loc-info { padding: 28px; display: flex; flex-direction: column; gap: 20px; }
-    .loc-row { display: flex; gap: 14px; align-items: flex-start; }
-    .loc-row .ico { width: 44px; height: 44px; border-radius: 14px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; flex: none; }
-    .loc-row .ico svg { width: 22px; height: 22px; }
-    .loc-row small { display: block; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; }
-    .loc-row strong { font-size: 1.05rem; }
-    .loc-row a { text-decoration: none; }
-    .loc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
-    .map { overflow: hidden; min-height: 380px; padding: 0; position: relative; }
-    .map iframe { width: 100%; height: 100%; min-height: 380px; border: 0; display: block; }
-
-    /* ---------- Hours ---------- */
-    .hours-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 22px; align-items: stretch; }
-    @media (max-width: 860px) { .hours-grid { grid-template-columns: 1fr; } }
-    .clock-card { padding: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; }
-    .clock-card svg { width: 170px; height: 170px; }
-    .clock-card h3 { font-size: 1.8rem; }
-    .clock-card p { margin: 0; color: var(--muted); }
-    .hours-list { padding: 12px 28px; }
-    .hours-list table { width: 100%; border-collapse: collapse; }
-    .hours-list td { padding: 14px 4px; border-bottom: 1px solid var(--border); }
-    .hours-list tr:last-child td { border-bottom: 0; }
-    .hours-list td:last-child { text-align: right; font-weight: 700; }
-    .hours-list tr.today td { color: var(--primary); }
-    .hours-list tr.today td:first-child::after { content: "Today"; margin-left: 10px; font-size: .72rem; font-weight: 700; background: var(--primary-soft); color: var(--primary); padding: 2px 8px; border-radius: 999px; vertical-align: 2px; }
-    .note { color: var(--muted); font-size: .9rem; margin-top: 14px; }
-
-    /* ---------- Gallery ---------- */
-    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; grid-auto-flow: dense; gap: 14px; }
-    .gallery figure { margin: 0; position: relative; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
-    .gallery figure.big { grid-column: span 2; grid-row: span 2; }
-    .gallery figure.wide { grid-column: span 2; }
-    .gallery figure.full { grid-column: 1 / -1; grid-row: span 2; }
-    @media (max-width: 760px) {
-      .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
-      .gallery figure.big { grid-column: span 2; grid-row: span 2; }
-      .gallery figure.full { grid-row: span 1; }
-    }
-    .gallery img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .gallery figcaption {
-      position: absolute; left: 12px; bottom: 12px;
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
-      backdrop-filter: blur(6px);
-      padding: 5px 12px; border-radius: 999px; font-weight: 700; font-size: .85rem;
-    }
-    .gallery img { transition: transform .4s ease; }
-    .gallery figure:hover img { transform: scale(1.04); }
-
-    /* ---------- Contact ---------- */
-    .contact { padding: 44px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: center;
-      background: linear-gradient(135deg, #1f4fd1, #1a3fa8 60%, #2c6a10);
-      color: #fff; border: 0; }
-    .contact h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); }
-    .contact p { color: rgba(255,255,255,.88); margin: 10px 0 0; font-size: 1.05rem; }
-    .contact .phone { font-family: "Rubik", system-ui, sans-serif; font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 700; color: #fff; text-decoration: none; display: block; margin-bottom: 14px; }
-    .contact .btn-light { background: #7ad31f; color: #0e1a33; }
-    .contact .btn-outline { border-color: rgba(255,255,255,.6); color: #fff; }
-    .contact .btn-outline:hover { background: rgba(255,255,255,.12); }
-    .contact-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
-    @media (max-width: 760px) { .contact { grid-template-columns: 1fr; padding: 30px 22px; } }
-
-    /* ---------- Dropdown groups ---------- */
-    .groups { margin-top: 40px; border-bottom: 1px solid var(--border); }
-    .group { border-top: 1px solid var(--border); scroll-margin-top: 64px; }
-    .group > summary {
-      list-style: none; cursor: pointer; user-select: none;
-      position: sticky; top: 64px; z-index: 5;
-      background: color-mix(in srgb, var(--surface) 94%, transparent);
-      backdrop-filter: blur(10px);
-    }
-    .group > summary::-webkit-details-marker { display: none; }
-    .group > summary .wrap { display: flex; align-items: center; gap: 14px; padding-top: 14px; padding-bottom: 14px; }
-    .group[open] > summary { border-bottom: 1px solid var(--border); }
-    .g-ico { width: 46px; height: 46px; border-radius: 14px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; flex: none; }
-    .g-ico svg { width: 24px; height: 24px; }
-    .g-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-    .g-txt b { font-size: 1.2rem; line-height: 1.25; }
-    .g-txt small { color: var(--muted); font-size: .88rem; }
-    .chev { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); display: grid; place-items: center; flex: none; transition: transform .2s ease, background .2s ease; }
-    .chev::before { content: ""; width: 9px; height: 9px; border-right: 2.5px solid var(--text); border-bottom: 2.5px solid var(--text); transform: translateY(-2px) rotate(45deg); }
-    .group[open] .chev { transform: rotate(180deg); background: var(--primary-soft); }
-    .group > summary:hover .g-txt b { color: var(--primary); }
-    .group > summary:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
-    .group section { padding: 48px 0; scroll-margin-top: 140px; }
-    .group section + section { padding-top: 0; }
-    .group section.alt + section, .group section + section.alt { padding-top: 48px; }
-
-    /* ---------- Phone menu ---------- */
-    .menu { position: relative; display: none; }
-    .menu > summary { list-style: none; cursor: pointer; }
-    .menu > summary::-webkit-details-marker { display: none; }
-    .menu-list {
-      position: absolute; right: 0; top: calc(100% + 10px); width: min(260px, calc(100vw - 32px));
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow);
-      padding: 8px; display: flex; flex-direction: column;
-    }
-    .menu-list a { padding: 12px 14px; border-radius: 10px; color: var(--text); text-decoration: none; font-weight: 600; }
-    .menu-list a:hover, .menu-list a:focus-visible { background: var(--primary-soft); color: var(--primary); }
-    .menu-list hr { border: 0; border-top: 1px solid var(--border); margin: 6px 0; }
-    .nav-right { display: flex; align-items: center; gap: 8px; }
-    @media (max-width: 1100px) { .menu { display: block; } }
-    @media (max-width: 760px) {
-      .brand { font-size: 1.05rem; }
-      .brand svg { width: 38px; height: 38px; }
-    }
-    /* Phones: drop the shop name and shorten the buttons so Menu, Check my order and Call fit */
-    @media (max-width: 520px) { .brand-name { display: none; } .btn-order svg { display: none; } }
-    .order-short { display: none; }
-    @media (max-width: 430px) { .order-long { display: none; } .order-short { display: inline; } .nav-right { gap: 6px; } .nav-right .btn-sm { padding: 8px 12px; } }
-    @media (max-width: 360px) { .call-txt { display: none; } }
-    /* Phones: the menu opens as a centered panel under the top bar, and section headers scroll away
-       with the page instead of sticking over the tables and text below them */
-    @media (max-width: 760px) {
-      .menu { position: static; }
-      .menu-list { position: fixed; left: 16px; right: 16px; top: 72px; width: auto; max-height: calc(100vh - 96px);
-        overflow-y: auto; z-index: 20; }
-      .menu-list a { text-align: center; font-size: 1.05rem; }
-      .group > summary { position: static; backdrop-filter: none; background: var(--surface); }
-      .group, .group section { scroll-margin-top: 72px; }
+    /* Machines */
+    .band { background: var(--soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .head { display: flex; flex-direction: column; gap: 10px; max-width: 700px; margin-bottom: 32px; }
+    .head h2 { font-size: clamp(2rem, 4.4vw, 2.7rem); }
+    .washers { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .machine { padding: 20px; display: flex; flex-direction: column; gap: 7px; border-radius: 22px; }
+    .machine.big { border: 2px solid var(--primary); }
+    .machine img { height: 140px; width: 100%; object-fit: contain; }
+    .size { font-family: var(--head); font-size: 2.1rem; font-weight: 700; line-height: 1; }
+    .size small { font-size: 1rem; color: var(--muted); font-weight: 500; }
+    .meter { height: 6px; background: var(--border); border-radius: 99px; }
+    .meter span { display: block; height: 6px; background: var(--primary); border-radius: 99px; }
+    .model { font-size: .82rem; color: var(--muted); }
+    .use { font-size: .9rem; color: #374151; }
+    .dryers { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 14px; }
+    .dryer { padding: 20px; display: flex; gap: 20px; align-items: center; border-radius: 22px; }
+    .dryer img { height: 130px; width: 68px; object-fit: contain; flex: none; }
+    .credit { margin-top: 16px; font-size: .82rem; color: var(--muted); }
+    @media (max-width: 560px) {
+      .washers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .machine { padding: 14px; } .machine img { height: 100px; } .size { font-size: 1.7rem; }
+      .machine.big { grid-column: span 2; }
+      .dryers { grid-template-columns: 1fr; }
     }
 
-    footer { padding: 36px 0 48px; color: var(--muted); font-size: .9rem; }
-    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-    .foot-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    /* Load guide */
+    .guide { padding: 36px; display: flex; flex-wrap: wrap; gap: 36px; align-items: center; border-radius: 28px; }
+    .guide .text { flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px; }
+    .guide h2 { font-size: clamp(1.8rem, 4vw, 2.3rem); }
+    .caution { align-self: flex-start; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #92400E; background: #FEF3C7; padding: 6px 12px; border-radius: 999px; }
+    .legend { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-weight: 500; }
+    .legend li { display: flex; align-items: center; gap: 10px; }
+    .legend .sw { width: 24px; border-top: 3px dashed; flex: none; }
+    .drums { flex: 1.3 1 420px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; text-align: center; }
+    .drum { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .drum svg { width: 100%; max-width: 150px; height: auto; }
+    .drum b { display: block; }
+    .drum span { font-size: .9rem; color: var(--muted); }
+    @media (max-width: 560px) { .guide { padding: 22px; } .drums { flex-basis: 100%; gap: 8px; } }
+
+    /* Photos */
+    .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 28%); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; }
+    .gallery figure { margin: 0; scroll-snap-align: start; }
+    .gallery img { width: 100%; height: 220px; object-fit: cover; border-radius: 18px; }
+    .gallery figcaption { font-size: .88rem; color: var(--muted); margin-top: 6px; }
+    @media (max-width: 560px) { .gallery { grid-auto-columns: 78%; } }
+
+    /* Find us + map */
+    .find-top { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; justify-content: space-between; margin-bottom: 22px; }
+    .find-top h2 { font-size: clamp(2rem, 4.4vw, 2.7rem); }
+    .addr { font-size: 1.1rem; font-weight: 600; margin-top: 8px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .map-wrap { display: flex; flex-wrap: wrap; gap: 20px; }
+    .map-card { flex: 3 1 560px; min-width: 0; border-radius: 24px; overflow: hidden; position: relative; background: #EEF2F7; }
+    .map-toggle { position: absolute; top: 12px; left: 12px; z-index: 2; display: flex; gap: 4px; background: #fff; padding: 4px; border-radius: 999px; box-shadow: 0 4px 16px rgba(0, 0, 0, .15); }
+    .map-toggle button { font: inherit; font-size: .9rem; font-weight: 600; border: 0; background: transparent; color: #374151; padding: 0 14px; min-height: 40px; border-radius: 999px; cursor: pointer; }
+    .map-toggle button[aria-pressed="true"] { background: var(--primary); color: var(--primary-ink); }
+    .map-view { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .map-view[hidden] { display: none; }
+    .map-view.gmap { border: 0; }
+    .keys { flex: 1 1 240px; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+    .keys li { display: flex; gap: 12px; align-items: center; }
+    .keys .k { width: 30px; height: 30px; border-radius: 50%; color: #fff; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+    .keys small { display: block; color: var(--muted); font-size: .88rem; }
+    .map-note { margin-top: 10px; font-size: .82rem; color: var(--muted); }
+    @media (max-width: 560px) { .map-view { aspect-ratio: 4 / 3.4; } .keys { display: grid; grid-template-columns: 1fr 1fr; } }
+
+    /* Contact + footer */
+    .contact { background: var(--text); color: #fff; border-radius: 28px; padding: 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+    .contact h2 { font-size: clamp(1.7rem, 4vw, 2.2rem); }
+    .contact p { color: #D1D5DB; margin-top: 8px; }
+    .contact .phone { font-family: var(--head); font-size: clamp(1.7rem, 5vw, 2.4rem); font-weight: 700; color: #fff; text-decoration: none; }
+    footer { border-top: 1px solid var(--border); margin-top: 72px; }
+    footer .wrap { padding-top: 28px; padding-bottom: 28px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: .9rem; color: var(--muted); }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .foot-links a { color: var(--muted); }
+    @media (max-width: 560px) { .section { padding: 56px 0; } .contact { padding: 28px; } }
   </style>
   <script src="holiday.js" defer></script>
 </head>
 <body>
-
-  <!-- Shared icons -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-    <symbol id="i-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8-8-2z"/></symbol>
-    <symbol id="i-washer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="3"/><circle cx="12" cy="13.5" r="5"/><path d="M7.5 6h.01M10.5 6h3"/></symbol>
-    <symbol id="i-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></symbol>
-    <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 1 1-4 0v-4l2.5-6h17L23 13v4a2 2 0 1 1-4 0M5 17h0M19 17h0"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></symbol>
-    <symbol id="i-basket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18l-2 10H5L3 10zM8 10l4-6 4 6M9 14v3M12 14v3M15 14v3"/></symbol>
-    <symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2 0 0 0-2.5-1.5c-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2A2.5 2 0 0 1 9.5 15M12 6v1.5M12 16.5V18"/></symbol>
-    <symbol id="i-shirt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></symbol>
-    <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
-  </svg>
-
-  <!-- Earth-chan mascot (logo badge + hero) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-    <radialGradient id="ocean" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#8fd8ff"/><stop offset=".45" stop-color="#3a7cf0"/><stop offset="1" stop-color="#16339e"/></radialGradient>
-<radialGradient id="shade" cx=".3" cy=".25" r=".9"><stop offset=".55" stop-color="#0a1440" stop-opacity="0"/><stop offset="1" stop-color="#0a1440" stop-opacity=".38"/></radialGradient>
-<radialGradient id="faceZone"><stop offset="0" stop-color="#3f7fef" stop-opacity=".95"/><stop offset=".72" stop-color="#3a78ea" stop-opacity=".85"/><stop offset="1" stop-color="#3a78ea" stop-opacity="0"/></radialGradient>
-<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#ffc93c"/><stop offset="1" stop-color="#e59a12"/></linearGradient>
-    <path id="spark" d="M0 -9 Q1.2 -1.2 9 0 Q1.2 1.2 0 9 Q-1.2 1.2 -9 0 Q-1.2 -1.2 0 -9 Z"/>
-    <clipPath id="globeClip"><circle cx="70" cy="70" r="66"/></clipPath>
-    <g id="land">
-      <path d="M8 38 q15 -18 35 -8 q12 8 4 22 q-6 12 -20 10 q-10 10 -18 0 q-8 -12 -1 -24z"/>
-      <path d="M30 82 q12 -4 16 10 q4 14 -6 30 q-6 8 -10 -4 q-6 -18 0 -36z"/>
-      <path d="M78 26 q20 -10 40 2 q14 10 6 20 q-10 6 -20 2 q-8 14 -18 6 q-14 -10 -8 -30z"/>
-      <path d="M84 66 q14 -4 20 8 q6 16 -6 32 q-8 8 -14 -4 q-8 -18 0 -36z"/>
-      <path d="M116 98 q12 -4 16 6 q-2 10 -14 8 q-8 -6 -2 -14z"/>
-    </g>
-    <g id="clouds" fill="#ffffff" opacity=".85">
-      <path d="M14 60 q4 -8 12 -4 q6 -6 12 0 q8 0 6 6 h-30 q-4 0 0 -2z"/>
-      <path d="M88 112 q4 -8 12 -4 q6 -6 12 0 q8 0 6 6 h-30 q-4 0 0 -2z"/>
-      <path d="M100 18 q3 -6 9 -3 q5 -4 9 0 q6 0 4 4 h-22 q-3 0 0 -1z"/>
-    </g>
-    </defs>
-    <symbol id="blush" viewBox="0 0 24 12">
-    <ellipse cx="12" cy="6" rx="11" ry="5.5" fill="#ff9ab5" opacity=".75"/>
-    <path d="M6 9 L9 3 M11 9 L14 3 M16 9 L19 3" stroke="#ff6f96" stroke-width="1.4" stroke-linecap="round"/>
-  </symbol>
-    <symbol id="globe" viewBox="0 0 140 140">
-    <circle cx="70" cy="70" r="66" fill="url(#ocean)"/>
-    <g clip-path="url(#globeClip)">
-      <g fill="#7ad31f" stroke="#3f8f14" stroke-width="1.5">
-        <animateTransform attributeName="transform" type="translate" from="0 0" to="-140 0" dur="24s" repeatCount="indefinite"/>
-        <use href="#land"/><use href="#land" x="140"/>
-      </g>
-      <g>
-        <animateTransform attributeName="transform" type="translate" from="0 0" to="-140 0" dur="16s" repeatCount="indefinite"/>
-        <use href="#clouds"/><use href="#clouds" x="140"/>
-      </g>
-      <circle cx="70" cy="70" r="66" fill="url(#shade)"/>
-    </g>
-    <ellipse cx="46" cy="36" rx="20" ry="10" fill="#ffffff" opacity=".35" transform="rotate(-30 46 36)"/>
-    <circle cx="70" cy="70" r="66" fill="none" stroke="#1b2340" stroke-width="2.6"/>
-  </symbol>
-    <symbol id="e-body" viewBox="0 0 200 220">
-    <ellipse cx="100" cy="212" rx="54" ry="6" fill="#1b2340" opacity=".12"/>
-    <g fill="#ffd84d">
-      <use href="#spark" transform="translate(26 54) scale(.9)"><animate attributeName="opacity" values="0;1;0" dur="2.2s" repeatCount="indefinite"/></use>
-      <use href="#spark" transform="translate(178 70) scale(.7)"><animate attributeName="opacity" values="1;0;1" dur="2.6s" repeatCount="indefinite"/></use>
-    </g>
-    <ellipse cx="78" cy="203" rx="13" ry="8" fill="#ff8fb1" stroke="#1b2340" stroke-width="2.4"/>
-    <ellipse cx="122" cy="203" rx="13" ry="8" fill="#ff8fb1" stroke="#1b2340" stroke-width="2.4"/>
-    <use href="#globe" x="30" y="34" width="140" height="140"/>
-    <!-- little sprout -->
-    <g><animateTransform attributeName="transform" type="rotate" values="-6 100 40;6 100 40;-6 100 40" dur="2.4s" repeatCount="indefinite"/>
-      <path d="M100 40 V20" stroke="#3f8f14" stroke-width="3" stroke-linecap="round"/>
-      <path d="M100 26 q-18 -16 -28 -3 q12 11 28 3z" fill="#7ad31f" stroke="#1b2340" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M100 22 q17 -17 28 -5 q-12 11 -28 5z" fill="#9be15d" stroke="#1b2340" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M86 21 q-4 -1 -7 1 M114 15 q4 -1 7 1" stroke="#3f8f14" stroke-width="1.6" stroke-linecap="round"/>
-    </g>
-    <ellipse cx="100" cy="100" rx="56" ry="36" fill="url(#faceZone)"/>
-  </symbol>
-    <symbol id="e-face" viewBox="0 0 200 220">
-    <ellipse cx="77.4" cy="98.8" rx="9.1" ry="11.3" fill="#1b2340"/><circle cx="73.9" cy="93.6" r="3.7" fill="#ffffff"/><circle cx="81.3" cy="103.1" r="1.95" fill="#ffffff"/>
-    <ellipse cx="122.6" cy="98.8" rx="9.1" ry="11.3" fill="#1b2340"/><circle cx="119.1" cy="93.6" r="3.7" fill="#ffffff"/><circle cx="126.5" cy="103.1" r="1.95" fill="#ffffff"/>
-    <use href="#blush" x="52" y="111" width="16" height="8"/><use href="#blush" x="132" y="111" width="16" height="8"/>
-    <path d="M94 110 q3 3.5 6 0 q3 3.5 6 0" fill="none" stroke="#1b2340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  </symbol>
-    <!-- arms + laundry basket -->
-    <symbol id="e-arms" viewBox="0 0 200 220">
-    <path d="M42 130 Q48 150 64 156" fill="none" stroke="#1b2340" stroke-width="10" stroke-linecap="round"/>
-    <path d="M42 130 Q48 150 64 156" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
-    <path d="M158 130 Q152 150 136 156" fill="none" stroke="#1b2340" stroke-width="10" stroke-linecap="round"/>
-    <path d="M158 130 Q152 150 136 156" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
-    <path d="M78 140 q6 -12 18 -6 q6 -10 16 -2 l-2 10 h-30 z" fill="#ff8fb1" stroke="#1b2340" stroke-width="2.2" stroke-linejoin="round"/>
-    <path d="M104 136 l10 -8 l12 6 l-4 8 z" fill="#7ad31f" stroke="#1b2340" stroke-width="2.2" stroke-linejoin="round"/>
-    <path d="M60 146 H140 L132 186 Q131 190 127 190 H73 Q69 190 68 186 Z" fill="#4d78f0" stroke="#1b2340" stroke-width="2.4" stroke-linejoin="round"/>
-    <path d="M70 158 H130 M72 170 H128 M90 148 V188 M110 148 V188" stroke="#1a3aa8" stroke-width="2.5"/>
-    <rect x="56" y="142" width="88" height="9" rx="4.5" fill="#6f94ff" stroke="#1b2340" stroke-width="2.4"/>
-    <circle cx="64" cy="152" r="7" fill="#ffffff" stroke="#1b2340" stroke-width="2.5"/>
-    <circle cx="136" cy="152" r="7" fill="#ffffff" stroke="#1b2340" stroke-width="2.5"/>
-  </symbol>
-    <symbol id="e-chan" viewBox="0 0 200 220">
-      <use href="#e-body"/><use href="#e-face"/><use href="#e-arms"/>
-    </symbol>
-    <symbol id="mini-badge" viewBox="0 0 200 200">
-      <circle cx="100" cy="100" r="96" fill="#14309a"/>
-      <circle cx="100" cy="100" r="86" fill="none" stroke="#7ad31f" stroke-width="10"/>
-      <circle cx="100" cy="100" r="70" fill="#e6efff"/>
-      <svg x="38" y="30" width="124" height="136" viewBox="0 0 200 220"><use href="#e-chan"/></svg>
-    </symbol>
-  </svg>
-
-
   <header class="nav">
     <div class="wrap">
-      <a class="brand" href="#top" aria-label="First Coin Laundry home">
-        <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#mini-badge"/></svg>
-        <span class="brand-name">First Coin Laundry</span>
-      </a>
+      <a class="brand" href="#top">First Coin <span class="accent">Laundry</span></a>
       <nav class="nav-links" aria-label="Sections">
-        <a href="#photos">Photos</a>
-        <a href="#wash-fold">Wash &amp; Fold</a>
-        <a href="#how">Self-service</a>
-        <a href="#location">Location &amp; Hours</a>
-        <a href="#contact">Contact</a>
+        <a class="hide-sm" href="#services">Services</a>
+        <a class="hide-sm" href="#machines">Machines</a>
+        <a href="#find">Find us</a>
+        <a class="call" href="tel:+14043308260" aria-label="Call (404) 330-8260">Call<span class="hide-sm"> (404) 330-8260</span></a>
       </nav>
-      <div class="nav-right">
-        <details class="menu">
-          <summary class="btn btn-ghost btn-sm" aria-label="Open menu">Menu ▾</summary>
-          <nav class="menu-list" aria-label="Menu">
-            <a href="#g-photos">Photos</a>
-            <a href="#g-wf">Wash &amp; fold</a>
-            <a href="#g-self">Self-service laundry</a>
-            <a href="#g-visit">Location &amp; hours</a>
-            <a href="#contact">Contact</a>
-          </nav>
-        </details>
-        <a class="btn btn-ghost btn-sm btn-order" href="status.html"><svg><use href="#i-search"/></svg><span class="order-long">Check my order</span><span class="order-short">My order</span></a>
-        <a class="btn btn-primary btn-sm" href="tel:+14043308260" aria-label="Call (404) 330-8260"><svg><use href="#i-phone"/></svg><span class="call-txt">Call</span></a>
-      </div>
     </div>
   </header>
 
   <main id="top">
     <!-- ================= HERO ================= -->
     <section class="hero">
-      <span class="bubble" style="width:70px;height:70px;left:46%;top:14%"></span>
-      <span class="bubble" style="width:34px;height:34px;left:8%;top:12%;animation-delay:-3s"></span>
-      <span class="bubble" style="width:48px;height:48px;left:40%;bottom:10%;animation-delay:-6s"></span>
       <div class="wrap">
-        <div>
-          <span class="status"><span class="dot" id="statusDot"></span><span id="statusText">Open 24 hours</span></span>
-          <h1>Fresh, Clean Laundry on <span>Memorial Drive!</span></h1>
-          <p class="lead">Your neighborhood self-service laundromat in Stone Mountain, with over 7,000 sq ft of space and washers and dryers in every size, so you can get it all done in one trip.</p>
-          <div class="hero-ctas">
-            <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=First+Coin+Laundry+4877+Memorial+Dr+Stone+Mountain+GA+30083" target="_blank" rel="noopener"><svg><use href="#i-nav"/></svg>Get directions</a>
-            <a class="btn btn-ghost" href="tel:+14043308260"><svg><use href="#i-phone"/></svg>(404) 330-8260</a>
-          </div>
-          <div class="hero-addr"><svg><use href="#i-pin"/></svg>4877 Memorial Dr, Stone Mountain, GA 30083</div>
+        <div class="inner">
+          <span class="pill"><span class="dot" id="statusDot"></span><span id="statusText">Open 24 hours</span> · 4877 Memorial Dr</span>
+          <h1>Your Neighborhood Laundromat, <span class="accent">Made Easy</span></h1>
+          <form class="order" action="status.html" method="get">
+            <label for="wf">Check my order</label>
+            <div class="field">
+              <span class="pre" aria-hidden="true">W&amp;F#</span>
+              <input id="wf" name="wf" inputmode="text" placeholder="12" maxlength="10" autocomplete="off" aria-describedby="wfHint">
+            </div>
+            <button type="submit">Check</button>
+          </form>
+          <p class="muted" id="wfHint">The W&amp;F number is on your drop-off ticket and in your text.</p>
         </div>
-
-        <div class="hero-mascot">
-          <svg viewBox="0 0 200 220" role="img" aria-label="Earth-chan, the First Coin Laundry mascot, carrying a basket of laundry">
-            <g class="m-fx m-sparkles" fill="#ffd84d" stroke="#1b2340" stroke-width=".8">
-              <g transform="translate(30 70)"><use class="s1" href="#spark"/></g><g transform="translate(172 58)"><use class="s2" href="#spark"/></g>
-              <g transform="translate(20 150)"><use class="s3" href="#spark"/></g><g transform="translate(182 140)"><use class="s4" href="#spark"/></g><g transform="translate(148 18)"><use class="s5" href="#spark"/></g>
-            </g>
-            <use href="#e-body"/>
-            <!-- bloom: stems grow out of the globe one by one, then each opens a flower -->
-            <defs><g id="m-bloom" stroke="#1b2340" stroke-width="1.4"><circle cx="0" cy="-6" r="4.5"/><circle cx="5.7" cy="-1.9" r="4.5"/><circle cx="3.5" cy="4.9" r="4.5"/><circle cx="-3.5" cy="4.9" r="4.5"/><circle cx="-5.7" cy="-1.9" r="4.5"/><circle r="3.4" fill="#ffd84d"/></g></defs>
-            <g class="m-fx m-flower">
-              <g fill="none" stroke="#3f8f14" stroke-width="3" stroke-linecap="butt">
-                <path class="st" style="--d:0s" pathLength="1" d="M38 81 q-8 -1 -15 -5"/>
-                <path class="st" style="--d:0.35s" pathLength="1" d="M162 81 q8 -1 15 -5"/>
-                <path class="st" style="--d:0.8s" pathLength="1" d="M58 53 q-6 -6 -10 -13"/>
-                <path class="st" style="--d:1.15s" pathLength="1" d="M142 53 q6 -6 10 -13"/>
-              </g>
-              <g transform="translate(23 76)"><g class="fl" style="--d:0.45s"><use href="#m-bloom" fill="#ff8fb1"/></g></g>
-              <g transform="translate(177 76)"><g class="fl" style="--d:0.8s"><use href="#m-bloom" fill="#ffffff"/></g></g>
-              <g transform="translate(48 40)"><g class="fl" style="--d:1.25s"><use href="#m-bloom" fill="#b98cff"/></g></g>
-              <g transform="translate(152 40)"><g class="fl" style="--d:1.6s"><use href="#m-bloom" fill="#7fd0ff"/></g></g>
-              <g transform="translate(100 12)"><g class="fl" style="--d:2.1s"><use href="#m-bloom" fill="#ff8fb1" transform="scale(1.4)"/></g></g>
-            </g>
-            <!-- eyes: normal, plus closed / happy / wink shapes the acts switch to -->
-            <g class="m-eyes">
-              <g class="m-eye-l"><ellipse cx="77.4" cy="98.8" rx="9.1" ry="11.3" fill="#1b2340"/><circle cx="73.9" cy="93.6" r="3.7" fill="#ffffff"/><circle cx="81.3" cy="103.1" r="1.95" fill="#ffffff"/></g>
-              <g class="m-eye-r"><ellipse cx="122.6" cy="98.8" rx="9.1" ry="11.3" fill="#1b2340"/><circle cx="119.1" cy="93.6" r="3.7" fill="#ffffff"/><circle cx="126.5" cy="103.1" r="1.95" fill="#ffffff"/></g>
-            </g>
-            <g class="m-alt-eyes" fill="none" stroke="#1b2340" stroke-width="3.2" stroke-linecap="round">
-              <path class="m-wink" d="M114 100 q8.6 -7 17.2 0"/>
-              <g class="m-closed"><path d="M69 98 q8.4 7 16.8 0"/><path d="M114 98 q8.6 7 17.2 0"/></g>
-              <g class="m-happy"><path d="M69 103 q8.4 -11 16.8 0"/><path d="M114 103 q8.6 -11 17.2 0"/></g>
-            </g>
-            <use href="#blush" x="52" y="111" width="16" height="8"/><use href="#blush" x="132" y="111" width="16" height="8"/>
-            <g class="m-blush-big" fill="#ff8fb1"><ellipse cx="60" cy="115" rx="9" ry="5"/><ellipse cx="140" cy="115" rx="9" ry="5"/></g>
-            <!-- mouths -->
-            <path class="m-mouth m-smile" d="M94 110 q3 3.5 6 0 q3 3.5 6 0" fill="none" stroke="#1b2340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <ellipse class="m-mouth m-whistle" cx="100" cy="112" rx="3" ry="3.6" fill="#1b2340"/>
-            <path class="m-mouth m-grin" d="M92 108 q8 11 16 0 z" fill="#1b2340" stroke="#1b2340" stroke-width="1.6" stroke-linejoin="round"/>
-            <!-- floating extras -->
-            <g class="m-fx m-notes" fill="#1b2340">
-              <g class="n1"><path d="M141 96 v-14 l8 -2 v12" fill="none" stroke="#1b2340" stroke-width="2" stroke-linecap="round"/><circle cx="139" cy="96" r="3"/><circle cx="147" cy="92" r="3"/></g>
-              <g class="n2"><path d="M154 84 v-12" fill="none" stroke="#1b2340" stroke-width="2" stroke-linecap="round"/><circle cx="152" cy="84" r="3"/></g>
-            </g>
-            <g class="m-fx m-zzz" fill="#1b2340" font-family="Rubik, system-ui, sans-serif" font-weight="800">
-              <text class="z1" x="140" y="70" font-size="14">z</text><text class="z2" x="150" y="54" font-size="18">z</text><text class="z3" x="162" y="34" font-size="22">Z</text>
-            </g>
-            <g class="m-fx m-hearts" fill="#ff5c8a" stroke="#1b2340" stroke-width="1.4">
-              <path class="h1" d="M52 46 c0 -5 -7 -5 -7 0 c0 4 7 8 7 10 c0 -2 7 -6 7 -10 c0 -5 -7 -5 -7 0z"/>
-              <path class="h2" d="M150 40 c0 -6 -9 -6 -9 0 c0 5 9 10 9 12 c0 -2 9 -7 9 -12 c0 -6 -9 -6 -9 0z"/>
-              <path class="h3" d="M126 14 c0 -4 -6 -4 -6 0 c0 3 6 7 6 8 c0 -1 6 -5 6 -8 c0 -4 -6 -4 -6 0z"/>
-            </g>
-            <!-- arms: basket (default), camera, or waving -->
-            <g class="m-basket"><use href="#e-arms"/></g>
-            <g class="m-camera">
-              <path d="M42 130 Q50 136 68 134" fill="none" stroke="#1b2340" stroke-width="10" stroke-linecap="round"/>
-              <path d="M42 130 Q50 136 68 134" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
-              <path d="M158 130 Q150 136 132 134" fill="none" stroke="#1b2340" stroke-width="10" stroke-linecap="round"/>
-              <path d="M158 130 Q150 136 132 134" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
-              <rect x="86" y="111" width="18" height="8" rx="3" fill="#1b2340"/>
-              <rect x="68" y="116" width="64" height="38" rx="9" fill="#ff8fb1" stroke="#1b2340" stroke-width="2.6"/>
-              <circle cx="100" cy="135" r="12" fill="#4d78f0" stroke="#1b2340" stroke-width="2.6"/>
-              <circle cx="100" cy="135" r="5.5" fill="#1a3aa8"/><circle cx="97" cy="132" r="2" fill="#ffffff"/>
-              <rect class="m-bulb" x="118" y="121" width="8" height="5" rx="2" fill="#ffd84d" stroke="#1b2340" stroke-width="1.5"/>
-              <circle cx="68" cy="134" r="7" fill="#ffffff" stroke="#1b2340" stroke-width="2.5"/>
-              <circle cx="132" cy="134" r="7" fill="#ffffff" stroke="#1b2340" stroke-width="2.5"/>
-            </g>
-            <g class="m-waving">
-              <path d="M42 130 Q38 150 48 164" fill="none" stroke="#1b2340" stroke-width="10" stroke-linecap="round"/>
-              <path d="M42 130 Q38 150 48 164" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="48" cy="165" r="7" fill="#ffffff" stroke="#1b2340" stroke-width="2.5"/>
-              <g class="m-wave-arm">
-                <path d="M158 130 Q176 116 174 92" fill="none" stroke="#1b2340" stroke-width="10" stroke-linecap="round"/>
-                <path d="M158 130 Q176 116 174 92" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
-                <circle cx="174" cy="90" r="7.5" fill="#ffffff" stroke="#1b2340" stroke-width="2.5"/>
-              </g>
-            </g>
-          </svg>
-          <span class="speech" aria-live="polite">Come wash with us!</span>
-        </div>
+        <img class="hero-photo" src="images/photos/store-front-2.jpg" alt="First Coin Laundry storefront on Memorial Drive">
       </div>
     </section>
 
-    <!-- ================= QUICK STATS ================= -->
+    <!-- ================= QUICK FACTS ================= -->
     <div class="wrap">
-      <div class="stats">
-        <div class="card stat"><div class="ico"><svg><use href="#i-clock"/></svg></div><div><b id="statHours">Open 24/7</b><span>Wash anytime</span></div></div>
-        <div class="card stat"><div class="ico"><svg><use href="#i-washer"/></svg></div><div><b>Up to 90 lb</b><span>Washers for big loads</span></div></div>
-        <div class="card stat"><div class="ico"><svg><use href="#i-wind"/></svg></div><div><b>Free drying</b><span>With your wash</span></div></div>
-        <div class="card stat"><div class="ico"><svg><use href="#i-basket"/></svg></div><div><b>7,000+ sq ft</b><span>Room to spread out</span></div></div>
+      <div class="facts">
+        <div class="fact"><b id="statHours">Open 24/7</b><span>Wash anytime</span></div>
+        <div class="fact"><b>20–90 lb washers</b><span>Comforters welcome</span></div>
+        <div class="fact"><b>Free drying</b><span>With your wash</span></div>
+        <div class="fact"><b>7,000+ sq ft</b><span>Quarters &amp; ATM on site</span></div>
       </div>
     </div>
 
-    <div class="groups">
-    <!-- ================= GROUP: PHOTOS ================= -->
-    <details class="group" id="g-photos" open>
-      <summary><div class="wrap">
-        <span class="g-ico"><svg><use href="#i-sparkle"/></svg></span>
-        <span class="g-txt"><b>Photos</b><small>Take a look inside</small></span>
-        <span class="chev" aria-hidden="true"></span>
-      </div></summary>
-
-    <!-- ================= PHOTOS ================= -->
-    <section id="photos" class="alt">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Photos</div>
-          <h2>Take a look inside</h2>
-        </div>
-        <div class="gallery">
-          <figure class="full">
-            <img src="images/photos/store-front-2.jpg" alt="Storefront" loading="lazy">
-            <figcaption>Storefront</figcaption>
-          </figure>
-          <figure class="big">
-            <img src="images/photos/back-side-1.jpg" alt="Washers &amp; dryers" loading="lazy">
-            <figcaption>Washers &amp; dryers</figcaption>
-          </figure>
-          <figure class="big">
-            <img src="images/photos/view-1.jpg" alt="Washer aisles" loading="lazy">
-            <figcaption>Washer aisles</figcaption>
-          </figure>
-          <figure>
-            <img src="images/photos/back-side-2.jpg" alt="Back wall dryers" loading="lazy">
-            <figcaption>Back wall dryers</figcaption>
-          </figure>
-          <figure>
-            <img src="images/photos/office-area.jpg" alt="Change machines &amp; counter" loading="lazy">
-            <figcaption>Change machines &amp; counter</figcaption>
-          </figure>
-          <figure>
-            <img src="images/photos/sink-area.jpg" alt="Sink &amp; folding area" loading="lazy">
-            <figcaption>Sink &amp; folding area</figcaption>
-          </figure>
-          <figure>
-            <img src="images/photos/pool-table.jpg" alt="Pool tables &amp; seating" loading="lazy">
-            <figcaption>Pool tables &amp; seating</figcaption>
-          </figure>
-          <figure>
-            <img src="images/photos/west-side.jpg" alt="Vending &amp; seating" loading="lazy">
-            <figcaption>Vending &amp; seating</figcaption>
-          </figure>
-          <figure>
-            <img src="images/photos/view-4.jpg" alt="Washer rows" loading="lazy">
-            <figcaption>Washer rows</figcaption>
-          </figure>
-          <figure>
-            <img src="images/interior.jpg" alt="Inside First Coin Laundry" loading="lazy">
-          </figure>
-          <figure>
-            <img src="images/dryers.jpg" alt="Dryers" loading="lazy">
-            <figcaption>Dryers</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    </details>
-
-    <!-- ================= GROUP: WASH & FOLD ================= -->
-    <details class="group" id="g-wf">
-      <summary><div class="wrap">
-        <span class="g-ico"><svg><use href="#i-shirt"/></svg></span>
-        <span class="g-txt"><b>Wash &amp; fold</b><small>Pricing · Drop-off · Text when ready</small></span>
-        <span class="chev" aria-hidden="true"></span>
-      </div></summary>
-
-    <!-- ================= WASH & FOLD ================= -->
-    <section id="wash-fold" class="alt">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Wash &amp; fold service</div>
-          <h2>Drop it off. We'll wash, dry and fold it.</h2>
-          <p>Short on time? Leave your laundry with us and pick it up clean and neatly folded.</p>
-        </div>
-        <div class="wf">
-          <div class="card wf-price">
-            <div class="wf-main"><span class="wf-big">$11</span><span class="wf-unit">minimum<br>covers up to 10 lb</span></div>
-            <ul class="wf-list">
-              <li><b>$1 per lb</b><span>for every pound over 10 lb</span></li>
-              <li><b>$5 per separate washer</b><span>if you want items washed apart, like whites or delicates</span></li>
-            </ul>
-            <div class="wf-example">
-              <small>Examples</small>
-              <div class="wf-rows">
-                <div><span>8 lb</span><b>$11</b></div>
-                <div><span>15 lb</span><b>$11 + 5 lb × $1 = $16</b></div>
-                <div><span>15 lb + 1 separate washer</span><b>$16 + $5 = $21</b></div>
-              </div>
+    <!-- ================= SERVICES ================= -->
+    <section id="services" class="section">
+      <div class="wrap services">
+        <div class="card service" id="wash-fold">
+          <img src="images/photos/sink-area.jpg" alt="Sink and folding area" loading="lazy">
+          <div class="body">
+            <h2>Wash &amp; fold</h2>
+            <p class="muted">Drop it off — we wash, dry and fold it.</p>
+            <div class="rows">
+              <div><span>Up to 10 lb (minimum)</span><strong>$11</strong></div>
+              <div><span>Each lb over 10</span><strong>$1</strong></div>
+              <div><span>Separate washer (whites, delicates)</span><strong>$5</strong></div>
             </div>
-          </div>
-          <div class="wf-side">
-            <div class="card wf-step"><div class="ico"><svg><use href="#i-basket"/></svg></div><div><h3>Drop off</h3><p>Bring your laundry to the counter. We weigh it and write up your order.</p></div></div>
-            <div class="card wf-step"><div class="ico"><svg><use href="#i-wind"/></svg></div><div><h3>We wash, dry &amp; fold</h3><p>Your clothes are washed, dried and folded for you. <a href="status.html">Check my order</a></p></div></div>
-            <div class="card wf-step wf-sms"><div class="ico"><svg><use href="#i-phone"/></svg></div><div><h3>Get a text when it's ready</h3><p>Want a text when your order is done? Text JOIN to (770) 626-4576, then give us the same number at drop-off. <a href="sms.html">How text updates work</a></p></div></div>
+            <p class="muted">Example: 15 lb = $16. With 1 separate washer = $21.</p>
+            <p class="muted">Want a text when it's ready? Text <strong style="color:var(--text)">JOIN</strong> to (770) 626-4576, then give us the same number at drop-off. <a href="sms.html">How text updates work</a></p>
           </div>
         </div>
-      </div>
-    </section>
-
-    </details>
-
-    <!-- ================= GROUP: SELF-SERVICE ================= -->
-    <details class="group" id="g-self">
-      <summary><div class="wrap">
-        <span class="g-ico"><svg><use href="#i-washer"/></svg></span>
-        <span class="g-txt"><b>Self-service laundry</b><small>How it works · Load guide · Washers &amp; dryers</small></span>
-        <span class="chev" aria-hidden="true"></span>
-      </div></summary>
-
-    <!-- ================= HOW IT WORKS ================= -->
-    <section id="how">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">How it works</div>
-          <h2>Laundry day in four easy steps</h2>
-          <p>Bring your clothes and detergent. We supply the machines.</p>
-        </div>
-        <div class="steps">
-          <div class="card step"><div class="ico"><svg><use href="#i-basket"/></svg></div><h3>Load</h3><p>Pick a washer that fits your load. Fill it only up to 2/3 full, and half full is best.</p></div>
-          <div class="card step"><div class="ico"><svg><use href="#i-coin"/></svg></div><h3>Pay &amp; wash</h3><p>Choose your cycle, start the machine, and relax while it runs. Need quarters or cash? We have a quarter machine and an ATM on site.</p></div>
-          <div class="card step"><div class="ico"><svg><use href="#i-wind"/></svg></div><h3>Dry</h3><p>Move everything to a dryer. Drying is free with your wash.</p></div>
-          <div class="card step"><div class="ico"><svg><use href="#i-shirt"/></svg></div><h3>Fold &amp; go</h3><p>Use our folding tables and head home with fresh, clean laundry.</p></div>
-        </div>
-        <div class="card load-guide">
-          <div class="lg-text">
-            <div class="lg-warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3z" fill="#f0a020" stroke="#1b2340" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v5" stroke="#1b2340" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="18" r="1.3" fill="#1b2340"/></svg>Caution</div>
-            <h3>Don't overload the washer</h3>
-            <p>Clothes need room to tumble. An overloaded washer doesn't clean well, can leave soap behind, and is hard on the machine. If it's too full, split it into two loads or use a bigger washer.</p>
-            <ul class="lg-legend">
-              <li><span class="sw best"></span>Half full: best clean</li>
-              <li><span class="sw max"></span>2/3 full: the most you should load</li>
-            </ul>
-          </div>
-          <div class="lg-drums">
-            <figure class="lg-drum best"><svg viewBox="0 0 120 120" aria-hidden="true">
-              <defs>
-                <clipPath id="lg-glass1"><circle cx="60" cy="60" r="44"/></clipPath>
-                <clipPath id="lg-fill1"><rect x="0" y="60.0" width="120" height="60.0"/></clipPath>
-              </defs>
-              <circle cx="60" cy="60" r="56" fill="#dbe2ec" stroke="#1b2340" stroke-width="3"/>
-              <circle cx="60" cy="60" r="44" fill="#eaf6ff"/>
-              <g clip-path="url(#lg-glass1)"><g clip-path="url(#lg-fill1)"><ellipse cx="40" cy="98" rx="18" ry="10" fill="#ff8fb1" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="68" cy="100" rx="20" ry="11" fill="#7ad31f" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="88" cy="92" rx="16" ry="10" fill="#ffc94d" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="30" cy="84" rx="14" ry="9" fill="#6f94ff" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="56" cy="86" rx="17" ry="10" fill="#ffffff" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="80" cy="78" rx="16" ry="9" fill="#ff8fb1" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="44" cy="70" rx="16" ry="9" fill="#ffc94d" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="70" cy="66" rx="18" ry="10" fill="#6f94ff" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="32" cy="58" rx="14" ry="9" fill="#7ad31f" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="56" cy="52" rx="16" ry="9" fill="#ff8fb1" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="84" cy="54" rx="14" ry="9" fill="#ffffff" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="44" cy="40" rx="15" ry="9" fill="#6f94ff" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="70" cy="36" rx="17" ry="9" fill="#7ad31f" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="54" cy="24" rx="16" ry="8" fill="#ffc94d" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="34" cy="28" rx="12" ry="8" fill="#ffffff" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="82" cy="26" rx="12" ry="8" fill="#ff8fb1" stroke="#1b2340" stroke-width="1.5"/></g>
-                <line x1="10" x2="110" y1="45.3" y2="45.3" stroke="#f0a020" stroke-width="2" stroke-dasharray="5 4"/>
-                <line x1="10" x2="110" y1="60.0" y2="60.0" stroke="#22a55b" stroke-width="2" stroke-dasharray="5 4"/>
-              </g>
-              <path d="M30 40 A34 34 0 0 1 48 24" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
-              <circle cx="60" cy="60" r="44" fill="none" stroke="#1b2340" stroke-width="2.5"/>
-            </svg><figcaption><b>&#10003; Best</b><span>1/2 full</span></figcaption></figure>
-            <figure class="lg-drum max"><svg viewBox="0 0 120 120" aria-hidden="true">
-              <defs>
-                <clipPath id="lg-glass2"><circle cx="60" cy="60" r="44"/></clipPath>
-                <clipPath id="lg-fill2"><rect x="0" y="45.3" width="120" height="74.7"/></clipPath>
-              </defs>
-              <circle cx="60" cy="60" r="56" fill="#dbe2ec" stroke="#1b2340" stroke-width="3"/>
-              <circle cx="60" cy="60" r="44" fill="#eaf6ff"/>
-              <g clip-path="url(#lg-glass2)"><g clip-path="url(#lg-fill2)"><ellipse cx="40" cy="98" rx="18" ry="10" fill="#ff8fb1" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="68" cy="100" rx="20" ry="11" fill="#7ad31f" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="88" cy="92" rx="16" ry="10" fill="#ffc94d" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="30" cy="84" rx="14" ry="9" fill="#6f94ff" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="56" cy="86" rx="17" ry="10" fill="#ffffff" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="80" cy="78" rx="16" ry="9" fill="#ff8fb1" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="44" cy="70" rx="16" ry="9" fill="#ffc94d" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="70" cy="66" rx="18" ry="10" fill="#6f94ff" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="32" cy="58" rx="14" ry="9" fill="#7ad31f" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="56" cy="52" rx="16" ry="9" fill="#ff8fb1" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="84" cy="54" rx="14" ry="9" fill="#ffffff" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="44" cy="40" rx="15" ry="9" fill="#6f94ff" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="70" cy="36" rx="17" ry="9" fill="#7ad31f" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="54" cy="24" rx="16" ry="8" fill="#ffc94d" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="34" cy="28" rx="12" ry="8" fill="#ffffff" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="82" cy="26" rx="12" ry="8" fill="#ff8fb1" stroke="#1b2340" stroke-width="1.5"/></g>
-                <line x1="10" x2="110" y1="45.3" y2="45.3" stroke="#f0a020" stroke-width="2" stroke-dasharray="5 4"/>
-                <line x1="10" x2="110" y1="60.0" y2="60.0" stroke="#22a55b" stroke-width="2" stroke-dasharray="5 4"/>
-              </g>
-              <path d="M30 40 A34 34 0 0 1 48 24" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
-              <circle cx="60" cy="60" r="44" fill="none" stroke="#1b2340" stroke-width="2.5"/>
-            </svg><figcaption><b>! Maximum</b><span>2/3 full</span></figcaption></figure>
-            <figure class="lg-drum over"><svg viewBox="0 0 120 120" aria-hidden="true">
-              <defs>
-                <clipPath id="lg-glass3"><circle cx="60" cy="60" r="44"/></clipPath>
-                <clipPath id="lg-fill3"><rect x="0" y="16.0" width="120" height="104.0"/></clipPath>
-              </defs>
-              <circle cx="60" cy="60" r="56" fill="#dbe2ec" stroke="#1b2340" stroke-width="3"/>
-              <circle cx="60" cy="60" r="44" fill="#eaf6ff"/>
-              <g clip-path="url(#lg-glass3)"><g clip-path="url(#lg-fill3)"><ellipse cx="40" cy="98" rx="18" ry="10" fill="#ff8fb1" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="68" cy="100" rx="20" ry="11" fill="#7ad31f" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="88" cy="92" rx="16" ry="10" fill="#ffc94d" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="30" cy="84" rx="14" ry="9" fill="#6f94ff" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="56" cy="86" rx="17" ry="10" fill="#ffffff" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="80" cy="78" rx="16" ry="9" fill="#ff8fb1" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="44" cy="70" rx="16" ry="9" fill="#ffc94d" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="70" cy="66" rx="18" ry="10" fill="#6f94ff" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="32" cy="58" rx="14" ry="9" fill="#7ad31f" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="56" cy="52" rx="16" ry="9" fill="#ff8fb1" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="84" cy="54" rx="14" ry="9" fill="#ffffff" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="44" cy="40" rx="15" ry="9" fill="#6f94ff" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="70" cy="36" rx="17" ry="9" fill="#7ad31f" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="54" cy="24" rx="16" ry="8" fill="#ffc94d" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="34" cy="28" rx="12" ry="8" fill="#ffffff" stroke="#1b2340" stroke-width="1.5"/><ellipse cx="82" cy="26" rx="12" ry="8" fill="#ff8fb1" stroke="#1b2340" stroke-width="1.5"/></g>
-                <line x1="10" x2="110" y1="45.3" y2="45.3" stroke="#f0a020" stroke-width="2" stroke-dasharray="5 4"/>
-                <line x1="10" x2="110" y1="60.0" y2="60.0" stroke="#22a55b" stroke-width="2" stroke-dasharray="5 4"/>
-              </g>
-              <path d="M30 40 A34 34 0 0 1 48 24" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
-              <circle cx="60" cy="60" r="44" fill="none" stroke="#1b2340" stroke-width="2.5"/>
-            </svg><figcaption><b>&#10007; Too full</b><span>Packed to the top</span></figcaption></figure>
+        <div class="card service" id="how">
+          <img src="images/photos/view-1.jpg" alt="Washer aisles" loading="lazy">
+          <div class="body">
+            <h2>Self-service</h2>
+            <p class="muted">Load · Pay &amp; wash · Dry free · Fold &amp; go.</p>
+            <div class="rows">
+              <div><span>Washers</span><strong>20 to 90 lb</strong></div>
+              <div><span>Dryers</span><strong>30 &amp; 50 lb · free</strong></div>
+              <div><span>Quarter machine &amp; ATM</span><strong>On site</strong></div>
+            </div>
+            <a href="#machines" style="font-weight:600">See machine sizes ↓</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ================= MACHINES ================= -->
-    <section id="machines">
+    <section id="machines" class="section band">
       <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Our machines</div>
+        <div class="head">
           <h2>A washer for every size load</h2>
-          <p>Commercial Dexter Express washers from 20 to 90 lb. Their high-speed spin pulls out more water, so your clothes come out ready for a faster dry.</p>
+          <p class="muted">Commercial Dexter Express washers from 20 to 90 lb. Their high-speed spin pulls out more water, so your clothes come out ready for a faster dry.</p>
         </div>
-        <div class="machines">
+        <div class="washers">
           <div class="card machine">
-            <div class="pic"><img src="images/machines/t-350.png" alt="Dexter T-350 Express washer" loading="lazy" width="96" height="140"></div>
-            <div class="size">20<small>lb</small></div>
+            <img src="images/machines/t-350.png" alt="Dexter T-350 Express washer" loading="lazy" width="216" height="316">
+            <div class="size">20<small> lb</small></div>
             <div class="meter" aria-hidden="true"><span style="width:22%"></span></div>
-            <h3>2-Load Washer</h3>
+            <b>2-Load Washer</b>
             <div class="model">Dexter T-350 Express</div>
-            <p>Everyday clothes and small loads.</p>
+            <div class="use">Everyday clothes, small loads</div>
           </div>
           <div class="card machine">
-            <div class="pic"><img src="images/machines/t-450.png" alt="Dexter T-450 Express washer" loading="lazy" width="96" height="140"></div>
-            <div class="size">30<small>lb</small></div>
+            <img src="images/machines/t-450.png" alt="Dexter T-450 Express washer" loading="lazy" width="216" height="316">
+            <div class="size">30<small> lb</small></div>
             <div class="meter" aria-hidden="true"><span style="width:33%"></span></div>
-            <h3>3-Load Washer</h3>
+            <b>3-Load Washer</b>
             <div class="model">Dexter T-450 Express</div>
-            <p>A full week of family laundry or a stack of towels.</p>
+            <div class="use">A week of family laundry</div>
           </div>
           <div class="card machine">
-            <div class="pic"><img src="images/machines/t-750.png" alt="Dexter T-750 Express washer" loading="lazy" width="96" height="140"></div>
-            <div class="size">50<small>lb</small></div>
+            <img src="images/machines/t-750.png" alt="Dexter T-750 Express washer" loading="lazy" width="216" height="316">
+            <div class="size">50<small> lb</small></div>
             <div class="meter" aria-hidden="true"><span style="width:56%"></span></div>
-            <h3>5-Load Washer</h3>
+            <b>5-Load Washer</b>
             <div class="model">Dexter T-750 Express</div>
-            <p>Sheets, blankets, and big family loads.</p>
+            <div class="use">Sheets, blankets, big loads</div>
           </div>
           <div class="card machine">
-            <div class="pic"><img src="images/machines/t-950.png" alt="Dexter T-950 Express washer" loading="lazy" width="96" height="140"></div>
-            <div class="size">60<small>lb</small></div>
+            <img src="images/machines/t-950.png" alt="Dexter T-950 Express washer" loading="lazy" width="216" height="316">
+            <div class="size">60<small> lb</small></div>
             <div class="meter" aria-hidden="true"><span style="width:67%"></span></div>
-            <h3>6-Load Washer</h3>
+            <b>6-Load Washer</b>
             <div class="model">Dexter T-950 Express</div>
-            <p>Comforters and bulky bedding.</p>
+            <div class="use">Comforters, bulky bedding</div>
           </div>
-          <div class="card machine">
-            <div class="pic"><img src="images/machines/t-1450.png" alt="Dexter T-1450 Express washer" loading="lazy" width="96" height="140"></div>
-            <div class="size">90<small>lb</small></div>
+          <div class="card machine big">
+            <img src="images/machines/t-1450.png" alt="Dexter T-1450 Express washer" loading="lazy" width="216" height="316">
+            <div class="size">90<small> lb</small></div>
             <div class="meter" aria-hidden="true"><span style="width:100%"></span></div>
-            <h3>9-Load Washer</h3>
+            <b>9-Load Washer · our biggest</b>
             <div class="model">Dexter T-1450 Express</div>
-            <p>Our biggest. King comforters, sleeping bags, and huge loads.</p>
+            <div class="use">King comforters, sleeping bags</div>
           </div>
         </div>
-
-        <div class="sub-head"><h3>Dryers</h3><p>Stacked Dexter dryers in two sizes.</p></div>
         <div class="dryers">
           <div class="card dryer">
-            <img src="images/machines/stack-dryer.png" alt="Dexter stacked dryer" loading="lazy" width="77" height="150">
+            <img src="images/machines/stack-dryer.png" alt="Dexter stacked dryer" loading="lazy" width="216" height="422">
             <div>
-              <div class="size">30<small>lb per dryer</small></div>
-              <h3>Stack Dryer</h3>
-              <div class="model">Dexter T-30X2</div>
-              <p>Two dryers stacked in one unit. Right for most regular loads.</p>
+              <div class="size" style="font-size:1.7rem">30<small> lb per dryer</small></div>
+              <b>Stack Dryer · Dexter T-30X2</b>
+              <div class="use">Two dryers in one unit. Right for most regular loads.</div>
             </div>
           </div>
           <div class="card dryer">
-            <img src="images/machines/stack-dryer.png" alt="Dexter stacked dryer" loading="lazy" width="77" height="150">
+            <img src="images/machines/stack-dryer.png" alt="Dexter stacked dryer" loading="lazy" width="216" height="422">
             <div>
-              <div class="size">50<small>lb per dryer</small></div>
-              <h3>Large Stack Dryer</h3>
-              <div class="model">Dexter T-50X2</div>
-              <p>Extra room for bedding, towels, and loads from our big washers.</p>
+              <div class="size" style="font-size:1.7rem">50<small> lb per dryer</small></div>
+              <b>Large Stack Dryer · Dexter T-50X2</b>
+              <div class="use">Extra room for bedding, towels and big-washer loads.</div>
             </div>
           </div>
         </div>
         <p class="credit">Machine photos are Dexter product images. Machines in the store may look slightly different.</p>
       </div>
     </section>
-    </details>
 
-    <!-- ================= GROUP: LOCATION &AMP; HOURS ================= -->
-    <details class="group" id="g-visit">
-      <summary><div class="wrap">
-        <span class="g-ico"><svg><use href="#i-pin"/></svg></span>
-        <span class="g-txt"><b>Location &amp; hours</b><small>Address · Map · Open 24/7</small></span>
-        <span class="chev" aria-hidden="true"></span>
-      </div></summary>
-
-    <!-- ================= LOCATION ================= -->
-    <section id="location" class="alt">
+    <!-- ================= LOAD GUIDE ================= -->
+    <section class="section">
       <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Find us</div>
-          <h2>Right on Memorial Drive</h2>
-          <p>In Stone Mountain, DeKalb County. Tap the map for turn-by-turn directions.</p>
+        <div class="card guide">
+          <div class="text">
+            <span class="caution">How full?</span>
+            <h2>Don't overload the washer</h2>
+            <p class="muted">Clothes need room to tumble. An overloaded washer doesn't clean well, can leave soap behind, and is hard on the machine. If it's too full, split it into two loads or use a bigger washer.</p>
+            <ul class="legend">
+              <li><span class="sw" style="border-color:#16A34A"></span>Half full: best clean</li>
+              <li><span class="sw" style="border-color:#D97706"></span>2/3 full: the most you should load</li>
+            </ul>
+          </div>
+          <div class="drums">
+            <figure class="drum">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="g1"><circle cx="60" cy="60" r="44"/></clipPath><clipPath id="f1"><rect x="0" y="60" width="120" height="60"/></clipPath><g id="clothes"><ellipse cx="40" cy="98" rx="18" ry="10" fill="#ff8fb1"/><ellipse cx="68" cy="100" rx="20" ry="11" fill="#7ad31f"/><ellipse cx="88" cy="92" rx="16" ry="10" fill="#ffc94d"/><ellipse cx="30" cy="84" rx="14" ry="9" fill="#6f94ff"/><ellipse cx="56" cy="86" rx="17" ry="10" fill="#ffffff"/><ellipse cx="80" cy="78" rx="16" ry="9" fill="#ff8fb1"/><ellipse cx="44" cy="70" rx="16" ry="9" fill="#ffc94d"/><ellipse cx="70" cy="66" rx="18" ry="10" fill="#6f94ff"/><ellipse cx="32" cy="58" rx="14" ry="9" fill="#7ad31f"/><ellipse cx="56" cy="52" rx="16" ry="9" fill="#ff8fb1"/><ellipse cx="84" cy="54" rx="14" ry="9" fill="#ffffff"/><ellipse cx="44" cy="40" rx="15" ry="9" fill="#6f94ff"/><ellipse cx="70" cy="36" rx="17" ry="9" fill="#7ad31f"/><ellipse cx="54" cy="24" rx="16" ry="8" fill="#ffc94d"/><ellipse cx="34" cy="28" rx="12" ry="8" fill="#ffffff"/><ellipse cx="82" cy="26" rx="12" ry="8" fill="#ff8fb1"/></g></defs>
+                <circle cx="60" cy="60" r="56" fill="#E5E7EB" stroke="#111827" stroke-width="3"/><circle cx="60" cy="60" r="44" fill="#EAF6FF"/>
+                <g clip-path="url(#g1)"><g clip-path="url(#f1)" stroke="#111827" stroke-width="1.5"><use href="#clothes"/></g><line x1="10" x2="110" y1="45.3" y2="45.3" stroke="#D97706" stroke-width="2" stroke-dasharray="5 4"/><line x1="10" x2="110" y1="60" y2="60" stroke="#16A34A" stroke-width="2" stroke-dasharray="5 4"/></g>
+                <circle cx="60" cy="60" r="44" fill="none" stroke="#111827" stroke-width="2.5"/></svg>
+              <figcaption><b style="color:#15803D">✓ Best</b><span>1/2 full</span></figcaption>
+            </figure>
+            <figure class="drum">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="g2"><circle cx="60" cy="60" r="44"/></clipPath><clipPath id="f2"><rect x="0" y="45.3" width="120" height="74.7"/></clipPath></defs>
+                <circle cx="60" cy="60" r="56" fill="#E5E7EB" stroke="#111827" stroke-width="3"/><circle cx="60" cy="60" r="44" fill="#EAF6FF"/>
+                <g clip-path="url(#g2)"><g clip-path="url(#f2)" stroke="#111827" stroke-width="1.5"><use href="#clothes"/></g><line x1="10" x2="110" y1="45.3" y2="45.3" stroke="#D97706" stroke-width="2" stroke-dasharray="5 4"/><line x1="10" x2="110" y1="60" y2="60" stroke="#16A34A" stroke-width="2" stroke-dasharray="5 4"/></g>
+                <circle cx="60" cy="60" r="44" fill="none" stroke="#111827" stroke-width="2.5"/></svg>
+              <figcaption><b style="color:#B45309">! Maximum</b><span>2/3 full</span></figcaption>
+            </figure>
+            <figure class="drum">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="g3"><circle cx="60" cy="60" r="44"/></clipPath><clipPath id="f3"><rect x="0" y="16" width="120" height="104"/></clipPath></defs>
+                <circle cx="60" cy="60" r="56" fill="#E5E7EB" stroke="#111827" stroke-width="3"/><circle cx="60" cy="60" r="44" fill="#EAF6FF"/>
+                <g clip-path="url(#g3)"><g clip-path="url(#f3)" stroke="#111827" stroke-width="1.5"><use href="#clothes"/></g><line x1="10" x2="110" y1="45.3" y2="45.3" stroke="#D97706" stroke-width="2" stroke-dasharray="5 4"/><line x1="10" x2="110" y1="60" y2="60" stroke="#16A34A" stroke-width="2" stroke-dasharray="5 4"/></g>
+                <circle cx="60" cy="60" r="44" fill="none" stroke="#111827" stroke-width="2.5"/></svg>
+              <figcaption><b style="color:#DC2626">✗ Too full</b><span>Packed to the top</span></figcaption>
+            </figure>
+          </div>
         </div>
-        <div class="loc">
-          <div class="card loc-info">
-            <div class="loc-row"><div class="ico"><svg><use href="#i-pin"/></svg></div><div><small>Address</small><strong>4877 Memorial Dr<br>Stone Mountain, GA 30083</strong></div></div>
-            <div class="loc-row"><div class="ico"><svg><use href="#i-phone"/></svg></div><div><small>Phone</small><strong><a href="tel:+14043308260">(404) 330-8260</a></strong></div></div>
-            <div class="loc-row"><div class="ico"><svg><use href="#i-clock"/></svg></div><div><small>Hours</small><strong id="locHours">Open 24 hours, 7 days</strong></div></div>
-            <div class="loc-row"><div class="ico"><svg><use href="#i-coin"/></svg></div><div><small>On site</small><strong>Quarter machine &amp; ATM</strong></div></div>
-            <div class="loc-actions">
-              <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=First+Coin+Laundry+4877+Memorial+Dr+Stone+Mountain+GA+30083" target="_blank" rel="noopener"><svg><use href="#i-nav"/></svg>Directions</a>
-              <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=First+Coin+Laundry+4877+Memorial+Dr+Stone+Mountain+GA+30083" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Open in Google Maps</a>
+      </div>
+    </section>
+
+    <!-- ================= PHOTOS ================= -->
+    <section id="photos" style="padding-bottom:80px">
+      <div class="wrap">
+        <div class="head" style="margin-bottom:20px"><h2>Take a look inside</h2><p class="muted">Swipe for more photos →</p></div>
+        <div class="gallery" tabindex="0" aria-label="Store photos">
+          <figure><img src="images/photos/back-side-1.jpg" alt="Washers &amp; dryers" loading="lazy"><figcaption>Washers &amp; dryers</figcaption></figure>
+          <figure><img src="images/photos/view-4.jpg" alt="Washer rows" loading="lazy"><figcaption>Washer rows</figcaption></figure>
+          <figure><img src="images/photos/back-side-2.jpg" alt="Back wall dryers" loading="lazy"><figcaption>Back wall dryers</figcaption></figure>
+          <figure><img src="images/photos/office-area.jpg" alt="Change machines &amp; counter" loading="lazy"><figcaption>Change machines &amp; counter</figcaption></figure>
+          <figure><img src="images/photos/sink-area.jpg" alt="Sink &amp; folding area" loading="lazy"><figcaption>Sink &amp; folding area</figcaption></figure>
+          <figure><img src="images/photos/pool-table.jpg" alt="Pool tables &amp; seating" loading="lazy"><figcaption>Pool tables &amp; seating</figcaption></figure>
+          <figure><img src="images/photos/west-side.jpg" alt="Vending &amp; seating" loading="lazy"><figcaption>Vending &amp; seating</figcaption></figure>
+          <figure><img src="images/interior.jpg" alt="Inside First Coin Laundry" loading="lazy"><figcaption>Inside the store</figcaption></figure>
+          <figure><img src="images/dryers.jpg" alt="Dryers" loading="lazy"><figcaption>Dryers</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FIND US ================= -->
+    <section id="find" class="section band">
+      <div class="wrap">
+        <div class="find-top" id="location">
+          <div>
+            <h2>Find us</h2>
+            <p class="addr">4877 Memorial Dr, Stone Mountain, GA 30083</p>
+            <p class="muted">On Memorial Dr just north of Rockbridge Rd, across from Georgia Piedmont Tech. <span id="locHours">Open 24 hours, 7 days.</span></p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=First+Coin+Laundry+4877+Memorial+Dr+Stone+Mountain+GA+30083" target="_blank" rel="noopener">Directions</a>
+            <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=First+Coin+Laundry+4877+Memorial+Dr+Stone+Mountain+GA+30083" target="_blank" rel="noopener">Open in Google Maps</a>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <div class="map-card card">
+            <div class="map-toggle" role="group" aria-label="Map view">
+              <button type="button" data-view="area" aria-pressed="true">Area</button>
+              <button type="button" data-view="zoom" aria-pressed="false">Zoom in</button>
+              <button type="button" data-view="gmap" aria-pressed="false">Google Map</button>
             </div>
+            <img class="map-view" data-map="area" src="images/map-area.jpg" alt="Area map: First Coin Laundry starred on Memorial Dr near Rockbridge Rd, with Valero and QuikTrip gas stations, Georgia Piedmont Tech, GSU Perimeter College and I-285 marked" loading="lazy" width="1280" height="800">
+            <img class="map-view" data-map="zoom" src="images/map-zoom.jpg" alt="Zoomed-in map: First Coin Laundry starred in the plaza on Memorial Dr, just north of Rockbridge Rd, with Valero gas next to it and Georgia Piedmont Tech across the road" loading="lazy" width="1280" height="800" hidden>
+            <iframe class="map-view gmap" data-map="gmap" title="Google Map of First Coin Laundry, 4877 Memorial Dr, Stone Mountain, GA" referrerpolicy="no-referrer-when-downgrade" data-src="https://www.google.com/maps?q=First+Coin+Laundry,+4877+Memorial+Dr,+Stone+Mountain,+GA+30083&output=embed" hidden></iframe>
           </div>
-          <div class="card map">
-            <iframe title="Map of First Coin Laundry, 4877 Memorial Dr, Stone Mountain, GA" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps?q=First+Coin+Laundry,+4877+Memorial+Dr,+Stone+Mountain,+GA+30083&output=embed"></iframe>
-          </div>
+          <ol class="keys">
+            <li><span class="k" style="background:#FFC94D;color:#111827;border:2px solid #111827">★</span><span><strong>First Coin Laundry</strong><small>Rockmor Plaza</small></span></li>
+            <li><span class="k" style="background:#EA580C">1</span><span><strong>Valero</strong><small>Gas · Memorial &amp; Rockbridge</small></span></li>
+            <li><span class="k" style="background:#EA580C">2</span><span><strong>QuikTrip</strong><small>Gas · south on Memorial</small></span></li>
+            <li><span class="k" style="background:#0F766E">3</span><span><strong>Georgia Piedmont Tech</strong><small>Across Memorial Dr</small></span></li>
+            <li><span class="k" style="background:#0F766E">4</span><span><strong>GSU Perimeter College</strong><small>Clarkston campus</small></span></li>
+            <li><span class="k" style="background:#1F4FD1">5</span><span><strong>I-285</strong><small>A short drive west</small></span></li>
+          </ol>
         </div>
+        <p class="map-note">Map data © OpenStreetMap contributors. Tap "Google Map" for the live, zoomable map.</p>
       </div>
     </section>
-
-    <!-- ================= HOURS ================= -->
-    <section id="hours">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Hours</div>
-          <h2>Come by when it suits you</h2>
-        </div>
-        <div class="hours-grid">
-          <div class="card clock-card">
-            <svg viewBox="0 0 200 200" aria-hidden="true">
-              <circle cx="100" cy="100" r="92" fill="var(--primary-soft)"/>
-              <circle cx="100" cy="100" r="74" fill="var(--surface)" stroke="var(--primary)" stroke-width="6"/>
-              <g stroke="var(--muted)" stroke-width="4" stroke-linecap="round">
-                <line x1="100" y1="34" x2="100" y2="44"/><line x1="166" y1="100" x2="156" y2="100"/>
-                <line x1="100" y1="166" x2="100" y2="156"/><line x1="34" y1="100" x2="44" y2="100"/>
-              </g>
-              <line id="hHand" x1="100" y1="100" x2="100" y2="62" stroke="var(--text)" stroke-width="7" stroke-linecap="round"/>
-              <line id="mHand" x1="100" y1="100" x2="100" y2="46" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="100" cy="100" r="7" fill="var(--sun)"/>
-            </svg>
-            <h3 id="clockTitle">Open 24 / 7</h3>
-            <p id="clockSub">Every day of the year</p>
-          </div>
-          <div class="card hours-list">
-            <table><tbody id="hoursBody"></tbody></table>
-            <p class="note">Holiday hours may vary. Please call ahead if you're unsure.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    </details>
-    </div>
 
     <!-- ================= CONTACT ================= -->
-    <section id="contact">
+    <section id="contact" style="padding-top:72px">
       <div class="wrap">
-        <div class="card contact">
+        <div class="contact">
           <div>
             <h2>Questions? Give us a call.</h2>
-            <p>Questions about machines, hours, or anything else? We're happy to help.</p>
+            <p>Machines, hours, or anything else — we're happy to help.</p>
           </div>
-          <div>
-            <a class="phone" href="tel:+14043308260">(404) 330-8260</a>
-            <div class="contact-ctas">
-              <a class="btn btn-light" href="tel:+14043308260"><svg><use href="#i-phone"/></svg>Call now</a>
-              <a class="btn btn-outline" href="https://www.google.com/maps/dir/?api=1&destination=First+Coin+Laundry+4877+Memorial+Dr+Stone+Mountain+GA+30083" target="_blank" rel="noopener"><svg><use href="#i-nav"/></svg>Directions</a>
-            </div>
-          </div>
+          <a class="phone" href="tel:+14043308260">(404) 330-8260</a>
         </div>
       </div>
     </section>
@@ -1132,17 +492,10 @@
     const isAllDay = d => d && d.open === "00:00" && d.close === "24:00";
     const label = d => !d ? "Closed" : isAllDay(d) ? "Open 24 hours" : `${fmt(d.open)} – ${fmt(d.close)}`;
 
-    // Current time in the store's time zone
     const parts = new Intl.DateTimeFormat("en-US", { timeZone: TIME_ZONE, weekday: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
       .formatToParts(new Date()).reduce((o, p) => (o[p.type] = p.value, o), {});
     const today = parts.weekday, nowMin = Number(parts.hour) * 60 + Number(parts.minute);
 
-    // Hours table, starting with Monday
-    const order = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
-    document.getElementById("hoursBody").innerHTML = order.map(d =>
-      `<tr class="${d === today ? "today" : ""}"><td>${d}</td><td>${label(HOURS[d])}</td></tr>`).join("");
-
-    // Open/closed status
     const allOpen = days.every(d => isAllDay(HOURS[d]));
     const h = HOURS[today];
     const openNow = h && nowMin >= toMin(h.open) && nowMin < toMin(h.close);
@@ -1153,104 +506,22 @@
       dot.classList.toggle("closed", !openNow);
       txt.textContent = openNow ? `Open now · until ${fmt(h.close)}` : "Closed now";
       document.getElementById("statHours").textContent = "Open daily";
-      document.getElementById("locHours").textContent = h ? `Today: ${label(h)}` : "Closed today";
-      document.getElementById("clockTitle").textContent = openNow ? "Open now" : "Closed now";
-      document.getElementById("clockSub").textContent = h ? `Today: ${label(h)}` : "Closed today";
+      document.getElementById("locHours").textContent = h ? `Today: ${label(h)}.` : "Closed today.";
     }
-
-    // Clock hands show the store's local time
-    const hr = Number(parts.hour) % 12, mn = Number(parts.minute);
-    document.getElementById("hHand").setAttribute("transform", `rotate(${hr * 30 + mn * 0.5} 100 100)`);
-    document.getElementById("mHand").setAttribute("transform", `rotate(${mn * 6} 100 100)`);
-
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // ---- Dropdown groups ----
-    // Photos starts open; the rest start closed. Phones keep one open at a time.
-    const groups = [...document.querySelectorAll("details.group")];
-    const menu = document.querySelector("details.menu");
-    const phone = matchMedia("(max-width: 760px)");
-    let jumping = false;
-
-    // Open the group holding a link's target before the browser scrolls to it
-    const openFor = hash => {
-      const el = hash && hash.length > 1 && document.getElementById(hash.slice(1));
-      const g = el && (el.matches("details.group") ? el : el.closest("details.group"));
-      if (g && !g.open) {
-        jumping = true;
-        if (phone.matches) groups.forEach(o => { if (o !== g) o.open = false; });
-        g.open = true;
-      }
-      return el;
-    };
-    document.addEventListener("click", e => {
-      const a = e.target.closest('a[href^="#"]');
-      if (a) { openFor(a.getAttribute("href")); if (menu) menu.open = false; }
-      else if (menu && menu.open && !menu.contains(e.target)) menu.open = false;
-    });
-    groups.forEach(g => g.addEventListener("toggle", () => {
-      if (!g.open || !phone.matches) return;
-      if (jumping) { jumping = false; return; }
-      groups.forEach(o => { if (o !== g) o.open = false; });
-      g.scrollIntoView({ block: "start" });
+    // ---- Map toggle: Area / Zoom in / Google Map ----
+    const toggles = document.querySelectorAll(".map-toggle button");
+    const views = document.querySelectorAll(".map-view");
+    toggles.forEach(btn => btn.addEventListener("click", () => {
+      const want = btn.dataset.view;
+      toggles.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      views.forEach(v => {
+        const show = v.dataset.map === want;
+        if (show && v.tagName === "IFRAME" && !v.src) v.src = v.dataset.src;  // load Google only when asked
+        v.hidden = !show;
+      });
     }));
-    if (location.hash) { const el = openFor(location.hash); if (el) requestAnimationFrame(() => el.scrollIntoView()); }
-
-    // mascot:start
-    // ---- Earth-chan's moves. She goes through them in order, resting a few seconds between each; tapping her takes a photo. ----
-    // Each act adds its class to .hero-mascot for `ms`, and the CSS above does the drawing.
-    const EarthChan = (() => {
-      const box = document.querySelector(".hero-mascot"), speech = box.querySelector(".speech");
-      const HELLO = speech.textContent;
-      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const flash = document.body.appendChild(Object.assign(document.createElement("div"), { className: "flash" }));
-      const wait = ms => new Promise(r => setTimeout(r, ms));
-      const REST = 3000;                                  // idle dancing between two moves
-      const ACTS = {                                      // in the order she plays them
-        wave:    { name: "Wave hello",  say: "Hi there, neighbor!",           ms: 4600 },
-        whistle: { name: "Whistle",     say: "♪ Fwee-fwee ♪",       ms: 5200 },
-        jump:    { name: "Big jumps",   say: "Boing! Boing!",                 ms: 4500 },
-        love:    { name: "Love",        say: "I love fresh laundry!",         ms: 5000 },
-        spin:    { name: "Spin cycle",  say: "Spin cycle! Wheee!",            ms: 4500 },
-        bloom:   { name: "Bloom",       say: "Fresh as a daisy!",             ms: 5000 },
-        sparkle: { name: "Sparkle",     say: "Squeaky clean!",                ms: 4800 },
-        photo:   { name: "Say cheese",  say: "Say cheese!",                   ms: 5200,
-                   async during() {
-                     await wait(2000);
-                     box.classList.add("snap"); flash.classList.remove("on"); void flash.offsetWidth; flash.classList.add("on");
-                     speech.textContent = "Snap! Looking fresh!";
-                     await wait(350); box.classList.remove("snap");
-                   } },
-        sleepy:  { name: "Nap",         say: "Zzz… the dryer's so warm", ms: 5800 }
-      };
-      const ORDER = Object.keys(ACTS);
-      let busy = false, next = 0;
-      async function play(name) {
-        if (busy) return;
-        const a = ACTS[name];
-        busy = true;
-        box.classList.add(name); speech.textContent = a.say;
-        await Promise.all([wait(a.ms), a.during ? a.during() : null]);
-        box.classList.remove(name); speech.textContent = HELLO;
-        busy = false;
-      }
-      let auto = !calm;
-      async function loop() {
-        if (auto && !busy && !document.hidden && box.getBoundingClientRect().bottom > 0) {   // only while she's on screen
-          await play(ORDER[next]);
-          next = (next + 1) % ORDER.length;
-        }
-        setTimeout(loop, REST);
-      }
-      setTimeout(loop, REST);
-      box.querySelector("svg").addEventListener("click", () => { if (!calm) play("photo"); });
-      return { ACTS, ORDER, REST, play, setAuto: on => { auto = on; }, isBusy: () => busy, restart: () => { next = 0; if (!busy) { next = 1; play(ORDER[0]); } } };
-    })();
-    // mascot:end
-
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.querySelectorAll("svg").forEach(el => { try { el.pauseAnimations(); } catch (e) {} });
-    }
   </script>
 </body>
 </html>

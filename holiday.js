@@ -12,7 +12,6 @@
   var css = [
     /* Christmas colors: candy-cane red buttons and links, evergreen accents */
     "html.xmas{--primary:#c8102e;--primary-ink:#fff;--primary-soft:#fde3e6;--aqua:#1f9d55;--lime:#1f9d55;--lime-ink:#14663a;--sun:#ffcf4d}",
-    "@media (prefers-color-scheme:dark){html.xmas{--primary:#ff5a6e;--primary-ink:#1a0508;--primary-soft:#3a1720;--aqua:#3ecf7a;--lime:#3ecf7a;--lime-ink:#7be3a6}}",
     /* string of lights under the header */
     "html.xmas header.top{position:relative}",
     ".xmas-lights{position:absolute;left:0;right:0;bottom:-9px;height:18px;pointer-events:none;overflow:hidden;z-index:2}",
