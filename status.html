@@ -89,7 +89,8 @@
 
   <script>
     // The store's POS uploads wf-status.json to the "wf-status" branch of this site's repo. It holds only
-    // W&F numbers and their status (+ orders ahead / estimated ready time while processing) - no names,
+    // W&F numbers and their status (+ orders ahead / estimated ready time while processing, and a "behind"
+    // flag when an order is running late - the page then apologises and asks them to call) - no names,
     // phone numbers, weights or prices. Read it through the GitHub API first (fresh), then the raw file.
     const REPO = "copper63546/FirstCoinLaundry.github.io";
     const SOURCES = [
@@ -171,8 +172,17 @@
       } else if (status === "picked_up") {
         show("picked_up", "✓", `W&F#${num} was picked up`,
              "This order has already been collected. Not you? Call (404) 330-8260.");
+      } else if (o.behind) {
+        // The POS marks an order "behind" when it is past its estimate by more than the normal spread
+        show("processing", "!", `W&F#${num} is taking longer than expected`,
+             "We're sorry - we're running behind on your order. It's still being washed, dried or folded. " +
+             "For a more up-to-date status, please give us a call at (404) 330-8260.");
       } else {
         const parts = [];
+        if (data.behind) {
+          parts.push("We're sorry - we're running a little behind right now, so this time may slip. " +
+                     "For a more up-to-date status, call (404) 330-8260.");
+        }
         if (typeof o.ahead === "number") {
           parts.push(o.ahead === 0 ? "Your order is next in line." :
                      `${o.ahead} order${o.ahead === 1 ? "" : "s"} ahead of you.`);
